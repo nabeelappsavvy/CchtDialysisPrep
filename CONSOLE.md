@@ -391,3 +391,81 @@ tools/asc_shots_ccht.py). NO submit anywhere.
 B1 + B2 console-complete and recorded. Remaining: B3 (AdMob, UI
 blocker above), SME review (#1), pricing lock (#2), formal account
 lock (#3), Mac pass. **Do NOT submit.**
+
+## 2026-12-18 — B3 RETRY lane: records + units + swap DONE, UMP still blocked
+
+### Root cause of the original B3 block (found + fixed)
+- X1 session 1 (Administrator) was **Disc (disconnected)**, so the
+  ChromeASA window had no active desktop: pages reported
+  visibilityState=hidden and the AdMob Dart child app stalled.
+  Fixed with `tscon 1 /dest:console` (session now console/Active),
+  then an OS-level foreground of the ChromeASA window (one-time
+  interactive scheduled task running ShowWindow/SetForegroundWindow
+  — foreground handle verified = the ASA window).
+- Even then, **cold loads of /v2/apps stall deterministically**:
+  the Dart loader stops after exactly 76 of 240+ `.part.js` files,
+  no console errors, no failed/pending requests; rAF runs at
+  ~60fps. A full ChromeASA relaunch via the ASAChrome task did not
+  change it. **What works: SPA navigation** — from the fully
+  rendered AdMob Home page, a real sidebar click on "Apps" routes
+  to /v2/apps/list and the child app mounts (~60s). All record /
+  unit work below was done in that mounted session. Evidence:
+  console-2026-12-18/b3/ (01–54).
+
+### B3 records + units — DONE (pub-8563560653288486)
+- **iOS app: ca-app-pub-8563560653288486~2482837188**
+  ("CCHT Exam Prep: Dialysis", not-yet-listed flow; App ID read
+  back on the App settings page; approval status "Requires
+  review" — standard until the app is live).
+  - Banner "CCHT iOS Banner": ca-app-pub-8563560653288486/1783641214
+  - Interstitial "CCHT iOS Interstitial": ca-app-pub-8563560653288486/1042597154
+  - Both units: eCPM floor = Google optimized / **All prices**,
+    partner bidding OFF (one accidental checkbox toggle during
+    the flow was reverted and verified before creation).
+- **Android app: ca-app-pub-8563560653288486~3285617112**
+  (same name/flow; App ID read back on both unit-creation
+  confirmation screens).
+  - Banner "CCHT Android Banner": ca-app-pub-8563560653288486/2178072082
+  - Interstitial "CCHT Android Interstitial": ca-app-pub-8563560653288486/3094045420
+  - Both units: All prices floors, partner bidding OFF.
+
+### Code swap — DONE
+- Commit **a221154** (main, pushed via account key over
+  ssh.github.com:443, ls-remote verified), tag
+  **v0.1.0+1-prep.20261218** → a221154 (the prep tag B2 held for
+  B3 is now placed).
+- pubspec: google_mobile_ads ^7.0.0. config.dart: prod constants
+  for all 4 units + usingTestAdIds=false + banner/interstitial
+  getters + 180s cap. Info.plist: GADApplicationIdentifier
+  (…~2482837188) + NSUserTrackingUsageDescription +
+  SKAdNetworkItems (50, the fleet/Google standard list).
+  AndroidManifest: APPLICATION_ID …~3285617112.
+- flutter pub get OK; analyze clean (1 pre-existing info in
+  main.dart); **tests 12/12 PASS**.
+- **Asset Guard: registry refreshed (--build-registry after the
+  verified change), fleet re-scan exit 0, 40 apps, 0 findings.**
+
+### UMP message + per-app privacy URL — STILL BLOCKED (exact state)
+- The **/v2/privacymessaging/gdpr child surface will not mount**
+  in ChromeASA by any route: cold load, SPA Manage click from the
+  fully rendered parent, pushState from the warm apps tab, the
+  Home → sidebar route (the exact route that fixed /apps), window-
+  active tab, fresh browser process — the page stays at the
+  568-char shell indefinitely in every attempt (evidence b3/50–54).
+  The privacymessaging PARENT renders (cold tab load), but its
+  GDPR child app never mounts, so the message list is unreachable.
+- Therefore NOT done: the "European regulations message - CCHT
+  Dialysis Prep" UMP message (both apps, en + 31 languages,
+  Consent On / Manage On / Do-not-consent Off / Close Off,
+  save-draft-then-publish discipline) and the per-app privacy URL
+  (https://appsavvy.ca/privacy.html), which is set inside that
+  UMP app-selection flow (the App settings page has no privacy
+  URL field — checked live on the iOS record). Nothing invented;
+  retry the UMP when the gdpr surface mounts again (it worked
+  earlier today for the JFT redo lane, pre-restart).
+
+### State after this lane
+B1 + B2 + B3 (records/units/swap/Asset Guard) console-complete.
+Remaining: UMP message + privacy URL (UI blocker above), SME
+review (#1), pricing lock (#2), formal account lock (#3), Mac
+pass. **Do NOT submit.**
