@@ -9,6 +9,13 @@ class AppConfig {
   static const String account = 'AppSavvy';
   static const String bundleId = 'com.appsavvy.cchtdialysis';
 
+  /// RevenueCat public SDK keys (shared AppSavvy project; app entries
+  /// created 2026-12-18, see tools/rc_setup_ccht.py). Products and the
+  /// explicit offering are NOT created yet — they wait for the pricing
+  /// lock (Gary/owner), so no paywall can sell anything in this build.
+  static const String rcIosPublicKey = 'appl_iWeFRaqKTXoeqkaxMkGJLrmPISm';
+  static const String rcAndroidPublicKey = 'goog_VjkoNudEnZSmtRCqPqRyvDNBwrD';
+
   /// TODO(pricing): Gary locks price/trial/lifetime. Hunt framing was
   /// $9.99/mo vs $24.99/mo heads; shelf also shows weekly-first pricing.
   /// No price may appear in UI/listing until locked.
