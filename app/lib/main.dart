@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
+import 'package:url_launcher/url_launcher.dart';
 
 import 'blueprint.dart';
 import 'config.dart';
@@ -209,6 +210,12 @@ class _HomeScreenState extends State<HomeScreen> {
                 onPressed: () => _push(const ExamInfoScreen()),
                 icon: const Icon(Icons.info_outline),
                 label: const Text('Exam facts & eligibility'),
+              ),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(
+                onPressed: () => _push(const SourcesScreen()),
+                icon: const Icon(Icons.menu_book_outlined),
+                label: const Text('Official sources & disclaimer'),
               ),
               const SizedBox(height: 16),
               Text(AppConfig.disclaimer,
@@ -628,8 +635,76 @@ class ExamInfoScreen extends StatelessWidget {
           // Selectable so the address can be copied until url_launcher
           // wiring lands with account assignment (QA 2026-12-17).
           const SelectableText('nncc-exam.org'),
+          const SizedBox(height: 12),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(
+                    builder: (_) => const SourcesScreen())),
+            icon: const Icon(Icons.menu_book_outlined),
+            label: const Text('Official sources & disclaimer'),
+          ),
           const SizedBox(height: 16),
           Text(AppConfig.disclaimer,
+              style: Theme.of(context).textTheme.bodySmall),
+        ],
+      )),
+    );
+  }
+}
+
+/// GOV-SOURCE-LINK GATE (in-app half): dedicated Sources screen with
+/// the SAME disclaimer + official-source block as the store listing
+/// (LISTING.md). Text lives in AppConfig.sourcesBlock so the two halves
+/// cannot drift apart; a unit test pins the URL + disclaimer wording.
+class SourcesScreen extends StatelessWidget {
+  const SourcesScreen({super.key});
+
+  Future<void> _openSource(BuildContext context) async {
+    final uri = Uri.parse(AppConfig.officialSourceUrl);
+    var ok = false;
+    try {
+      ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      ok = false;
+    }
+    if (!ok && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+            content: Text('Could not open the link — the address is '
+                'shown below so you can type it into a browser.')),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Text('Sources'))),
+      body: _constrained(ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('Official sources & disclaimer',
+              style: Theme.of(context).textTheme.titleLarge),
+          const SizedBox(height: 12),
+          const Text(AppConfig.sourcesBlock),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => _openSource(context),
+            icon: const Icon(Icons.open_in_new),
+            label: const Text('Open the official NNCC page'),
+          ),
+          const SizedBox(height: 12),
+          const Text('Official source address (copyable):'),
+          const SizedBox(height: 4),
+          const SelectableText(AppConfig.officialSourceUrl),
+          const SizedBox(height: 16),
+          Text(
+              'Question rationales cite their study sources inside each '
+              'practice session. Exam facts in this app (format, '
+              'blueprint weights, eligibility summary) follow the '
+              'official source above — always confirm current details, '
+              'fees and application steps with NNCC before applying.',
               style: Theme.of(context).textTheme.bodySmall),
         ],
       )),

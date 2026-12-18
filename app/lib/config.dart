@@ -1,10 +1,13 @@
-/// Bench configuration. Every account/pricing value is a TODO placeholder:
-/// no bundle id, ad unit, product id or price is invented in this pass.
+/// Bench configuration. Pricing is still a placeholder (Gary/owner lock
+/// owed): no ad unit, product id or price is invented in this file.
 class AppConfig {
-  /// TODO(account): Gary/owner assigns AppSavvy or Airtech (unassigned on
-  /// record 2026-12-17). Bundle id, RevenueCat, AdMob and Firebase projects
-  /// follow that decision. Zavvia is games-only.
-  static const String account = 'TODO_UNASSIGNED';
+  /// Account LOCKED for bench purposes: AppSavvy (GQ Lead bench
+  /// assignment 2026-12-18; formal Gary/owner lock still owed on
+  /// record). Bundle/package locked at scaffold 2026-12-18 to the
+  /// value recorded in the launch files (CONSOLE.md pre-staging plan
+  /// + Gary packet proposal): com.appsavvy.cchtdialysis.
+  static const String account = 'AppSavvy';
+  static const String bundleId = 'com.appsavvy.cchtdialysis';
 
   /// TODO(pricing): Gary locks price/trial/lifetime. Hunt framing was
   /// $9.99/mo vs $24.99/mo heads; shelf also shows weekly-first pricing.
@@ -23,4 +26,24 @@ class AppConfig {
       'not reproduce exam content. No pass is guaranteed. This app is not '
       'medical or professional advice; always follow your facility '
       'protocols and RN/provider direction.';
+
+  /// GOV-SOURCE-LINK GATE — official source (the certifying body's own
+  /// domain; verified live 2026-12-18, page lists the CCHT credential).
+  static const String officialSourceName =
+      'Nephrology Nursing Certification Commission (NNCC)';
+  static const String officialSourceUrl =
+      'https://www.nncc-exam.org/certification';
+
+  /// The exact GOV block carried by the store listing (LISTING.md) and
+  /// the in-app Sources screen — one text, both halves of the gate.
+  static const String sourcesBlock =
+      'CCHT Exam Prep: Dialysis is an independent study tool. It is not '
+      'affiliated with, endorsed by, or authorized by the Nephrology '
+      'Nursing Certification Commission (NNCC) or C-NET. CCHT® is a '
+      'registered mark of NNCC. No licence or exam pass is guaranteed '
+      'by using this app. Content is for exam study only and is not '
+      'medical or professional advice.\n\n'
+      'Official source: Nephrology Nursing Certification Commission '
+      '(NNCC) — CCHT certification: '
+      'https://www.nncc-exam.org/certification';
 }
