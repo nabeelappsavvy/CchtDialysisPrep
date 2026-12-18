@@ -1,0 +1,10 @@
+import { connectTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+const c = await connectTab('console.firebase.google.com/project/appsavvy-fleet-4', 19242);
+await c.front();
+await sleep(400);
+console.log(await c.ev(`(() => { const b = [...document.querySelectorAll('button')].find(e => e.getAttribute('aria-label') === 'Add Firebase to your Apple app'); if (!b) return 'NO BTN'; b.click(); return 'IOS CLICKED'; })()`));
+await sleep(4000);
+await c.shot('b2-06-ios-form.png');
+console.log(await c.ev(`(() => [...document.querySelectorAll('input')].filter(i => i.offsetParent !== null).map(i => (i.type || '') + ' ph=' + (i.placeholder || '') + ' aria=' + (i.getAttribute('aria-label') || '') + ' name=' + (i.name || '')).join('\\n'))()`));
+console.log(await c.ev(`(() => { const t = document.body.innerText; const i = t.indexOf('Register'); return t.slice(Math.max(0, i - 700), i + 100).replace(/\\n+/g, ' | '); })()`));
+c.ws.close();

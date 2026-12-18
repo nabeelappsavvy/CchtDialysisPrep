@@ -1,0 +1,11 @@
+import { connectTab, newTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+process.env.SHOTDIR = '/home/hatch/workspace/apps/ccht-dialysis/console-2026-12-18';
+await newTab(19224, 'https://appstoreconnect.apple.com/apps');
+await sleep(4000);
+const c = await connectTab('appstoreconnect.apple.com/apps', 19224);
+await c.front();
+await sleep(3000);
+console.log('URL:', await c.url());
+console.log((await c.text(1200)).replace(/\n{2,}/g, '\n'));
+await c.shot('b1-01-apps.png');
+c.ws.close();

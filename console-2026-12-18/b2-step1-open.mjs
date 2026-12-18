@@ -1,0 +1,10 @@
+import { connectTab, newTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+await newTab(19242, 'https://console.firebase.google.com/project/appsavvy-fleet-4/overview');
+await sleep(5000);
+const c = await connectTab('console.firebase.google.com/project/appsavvy-fleet-4', 19242);
+await c.front();
+await sleep(4000);
+console.log('URL:', await c.url());
+console.log((await c.text(900)).replace(/\n{2,}/g, '\n'));
+await c.shot('b2-01-overview.png');
+c.ws.close();

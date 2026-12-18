@@ -259,13 +259,135 @@ Mac pass: sandbox purchase/restore + ATT + exact-build zoom).
    bench purposes; Gary/owner formal lock still owed on record.
 4. Build-start tail — EXECUTED 2026-12-18 (section above): scaffold,
    persistence, missed-deck, Sources screen, repo, ASC bundle ID, RC
-   app entries, icon/frames all DONE + pushed. Still owed from the
-   tail: browser items B1–B4 (ASC record, Firebase, AdMob, Play
-   record), RC products/offering (waits on #2), sandbox + ATT +
-   exact-build zoom (Mac pass, with the launch build).
+   app entries, icon/frames all DONE + pushed. Console lane
+   2026-12-18: **B1 (ASC record) DONE, B2 (Firebase) DONE, B3
+   (AdMob) BLOCKED on the AdMob Apps UI not booting in ChromeASA —
+   see the CDP console lane section at the bottom.** B4 Play record
+   still parked (over cap). RC products/offering (waits on #2),
+   sandbox + ATT + exact-build zoom (Mac pass, with the launch
+   build) still owed.
 5. Scope calls owed (Gary): CCHT-A/recert track in/out (BRIEF recommends
    out for v1); Spanish listing/UI-chrome yes/no.
 
 Policy sweep note: no haram/sensitive content; medical-advice disclaimer
 in listing + in-app; CCHT® is NNCC's mark — never in the title, no
 "official", no affiliation claim (LISTING.md compliant).
+
+- EULA SWEEP 2026-12-18: FIXED (listing draft) 2026-12-18 — no console record yet; LISTING.md full description now carries the Terms (EULA) + Privacy lines; console read-back owed at submit.
+
+## 2026-12-18 — B1–B4 prep re-verified by a non-browser lane (browser work still owed)
+This lane had NO live-browser capability, so B1–B4 were NOT executed —
+they remain exactly as specced above, pending a browser-capable lane
+(ChromeAS + ChromeASA on X1, serial, lock protocol). Prep checks done
+so the browser lane can run without re-deriving anything:
+- GOV scanner re-run on LISTING.md this visit: **exit 0** (1/1 PASS,
+  official URL https://www.nncc-exam.org/certification). The exact
+  text B1 pastes is gate-clean.
+- EULA + privacy lines confirmed present in the LISTING.md full
+  description: Terms = Apple standard stdeula URL; Privacy =
+  https://www.appsavvy.ca/privacy.html (fleet-standard .html pair).
+- SKU for B1 = **CCHTDIALYSIS** (per the B1 spec above); bundle id
+  HHA45X2S29 already created; RC apps app1c5ab7bd8a / appe4a7426c3b
+  already exist; products/offering still correctly NOT created
+  (pricing lock owed).
+- Tree state for the B3 swap: pubspec.yaml has NO google_mobile_ads,
+  Firebase, or purchases dependencies yet (only flutter,
+  cupertino_icons, url_launcher, shared_preferences); config.dart
+  carries placeholders only — no ad constants, no usingTestAdIds
+  flag; Info.plist / AndroidManifest have no GAD entries. The B3
+  swap therefore includes adding the dependency + plist/manifest
+  entries, not just editing constants.
+- JFT UMP redo (the paired job) likewise still open: per
+  jft-basic/CONSOLE.md the message must be recreated in a FOREGROUND
+  ChromeASA tab (Create button ignores CDP/synthetic clicks in
+  non-focused tabs), Save draft first, verify in list, then Publish.
+
+## 2026-12-18 — CDP console lane: B1 DONE, B2 DONE, B3 BLOCKED (AdMob UI)
+
+Executed via CDP on X1 (ChromeAS 9224 / ChromeASA 9242, locks held;
+evidence + step scripts in console-2026-12-18/, tools/asc_setup_ccht.py,
+tools/asc_shots_ccht.py). NO submit anywhere.
+
+### B1 — ASC record + API completion — DONE
+- App record created on the ASC WEBSITE (API create is 403):
+  **App ID 6849096611**, "CCHT Exam Prep: Dialysis", en-US, bundle
+  com.appsavvy.cchtdialysis (HHA45X2S29), SKU CCHTDIALYSIS, Full Access.
+- API follow-ons, all read back: subtitle "Hemodialysis Tech
+  Practice"; privacy URL https://www.appsavvy.ca/privacy.html;
+  category **EDUCATION** (the /relationships/primaryCategory PATCH
+  403s for this key — set on the website App Information page and
+  verified by API read-back); age rating **Advertising=YES**;
+  version 1.0.0 en-US localization: description (desclen 1362,
+  NNCC disclaimer + official-source line + EULA + privacy lines;
+  the "[N] original practice questions" sentence was HELD OUT —
+  [N] is a placeholder until SME count lands, no count claim may
+  ship), keywords 87 chars, support/marketing https://appsavvy.ca/;
+  **free price schedule** (POST 201, read-back 200); **availability
+  175 territories** (POST 201, read-back 200).
+- Screenshots uploaded (API): APP_IPHONE_67 set with the 1320x2868
+  frames (the API enum has no APP_IPHONE_69; 6.9" frames ride the
+  67 set — all 3 issued mzstatic templateUrls at 1320x2868) +
+  APP_IPAD_PRO_3GEN_129 (2064x2752 x3). App icon: ASC has no
+  pre-build icon slot (checked the App Information page) — the
+  store icon rides the first build's asset catalog; icon-1024.png
+  is in store-assets and wired in-tree.
+- **App Privacy labels PUBLISHED** (website wizard, same set as
+  JFT), verified after full page reload ("Published ... by Nabeel
+  Mushtaq"): Device ID -> [Third-Party Advertising, Analytics],
+  Purchase History -> [App Functionality], Product Interaction ->
+  [Analytics]; all NOT linked to identity; tracking = all three.
+- RC follow-on DONE: fleet ASC subscription key **5JSNL5D79F**
+  attached to RC app app1c5ab7bd8a via "Select existing key"
+  (the L7WUXB8NJG key in the same dropdown is ZAVVIA's — not used);
+  RC API read-back **subscription_key_configured=true**.
+  app_store_connect_api_key_configured stays false — that key is
+  only needed for product import; attach when products are created
+  after the pricing lock. Products/offering still NOT created
+  (pricing lock + SME review open, owner-side).
+
+### B2 — Firebase — DONE
+- Shared project appsavvy-fleet-4 (226264320797), ChromeASA:
+  iOS app registered **1:226264320797:ios:d1a70679b663cd13baeff4**
+  (nickname "CCHT Dialysis Prep", App Store ID 6849096611) and
+  Android app **1:226264320797:android:17a69ca1e7b36504baeff4**.
+- Config files downloaded from the console into the tree:
+  app/ios/Runner/GoogleService-Info.plist (parses; bundle +
+  project verified) and app/android/app/google-services.json
+  (trimmed to the CCHT client only, mirroring the JFT in-tree
+  file; project file as served lists every project client).
+- Wiring per JFT pattern: settings.gradle.kts google-services +
+  crashlytics plugin declarations; app/build.gradle.kts
+  conditional apply when google-services.json exists; pbxproj
+  GoogleService-Info.plist file ref + Runner group + Resources
+  (fresh IDs F17E00022C...B01/B02). No other app's Remote Config
+  parameters touched; CCHT has no rc_defaults.json (nothing to
+  publish at this stage).
+- Commit + push: see git log (account key over ssh.github.com:443,
+  ls-remote verified). The prep tag is HELD until B3 lands so the
+  tag marks the full console-complete state.
+
+### B3 — AdMob — BLOCKED (console UI, 2026-12-18 ~15:00 +03)
+- The AdMob **Apps** surface (admob.google.com/v2/apps) will not
+  boot in ChromeASA right now: the shell renders, but the content
+  app never mounts (no iframe, no Flutter elements,
+  window._flutter undefined after 60s+). Pages in this profile
+  report document.visibilityState=hidden (X1 desktop not active);
+  a visibility override fixed the flag but the app still did not
+  mount. The privacymessaging Angular embed in the SAME profile
+  renders fine (re-checked live), and the JFT B3 run earlier today
+  used this UI successfully — retry when the X1 desktop is
+  active/foreground. Window state was restored to maximized
+  after diagnostics.
+- Therefore NOT done: iOS + Android AdMob app records, banner /
+  interstitial units (All prices), the CCHT UMP GDPR message, the
+  code swap (needs the real unit IDs — pubspec deps + config.dart
+  constants + Info.plist GAD + AndroidManifest meta-data), and
+  the Asset Guard registry refresh + fleet re-scan. All remain
+  specced above and in the task brief; nothing was invented and
+  no placeholder IDs were written into the tree.
+- B4 Play: spec only (over cap) — untouched, as instructed.
+
+### State after this lane
+B1 + B2 console-complete and recorded. Remaining: B3 (AdMob, UI
+blocker above), SME review (#1), pricing lock (#2), formal account
+lock (#3), Mac pass. **Do NOT submit.**

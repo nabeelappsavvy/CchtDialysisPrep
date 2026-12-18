@@ -1,0 +1,12 @@
+import { connectTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+const c = await connectTab('app.revenuecat.com', 19242);
+await c.front();
+await sleep(400);
+console.log(await c.ev(`(() => { const el = [...document.querySelectorAll('*')].filter(e => e.offsetParent !== null && e.children.length <= 3 && (e.innerText || '').trim().startsWith('5JSNL5D79F')); if (!el.length) return 'NO OPT'; el[0].click(); return 'KEY SELECTED'; })()`));
+await sleep(2000);
+await c.shot('b1-33-rc-keysel.png');
+console.log(await c.ev(`(() => { const t = document.body.innerText; const i = t.indexOf('In-app purchase key'); return t.slice(i, i + 400).replace(/\\n+/g, ' | '); })()`));
+console.log(await c.ev(`(() => { const b = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null).find(x => (x.innerText || '').trim() === 'Save changes'); if (!b) return 'NO SAVE'; b.click(); return 'SAVE CLICKED disabled=' + b.disabled; })()`));
+await sleep(5000);
+await c.shot('b1-34-rc-saved.png');
+c.ws.close();

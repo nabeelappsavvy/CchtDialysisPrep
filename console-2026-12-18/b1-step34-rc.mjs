@@ -1,0 +1,10 @@
+import { connectTab, newTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+await newTab(19242, 'https://app.revenuecat.com/projects/projc51ffe9f/apps/app1c5ab7bd8a');
+await sleep(5000);
+const c = await connectTab('app.revenuecat.com', 19242);
+await c.front();
+await sleep(3000);
+console.log('URL:', await c.url());
+console.log((await c.text(900)).replace(/\n{2,}/g, '\n'));
+await c.shot('b1-31-rc-app.png');
+c.ws.close();

@@ -4,6 +4,16 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// Firebase configs are provided by the console lane. Apply the
+// google-services + Crashlytics plugins only when the real
+// google-services.json for com.appsavvy.cchtdialysis is present, so the app
+// builds and runs (guarded init) before configs land. Once the
+// config is committed this becomes unconditional in effect.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+    apply(plugin = "com.google.firebase.crashlytics")
+}
+
 android {
     namespace = "com.appsavvy.cchtdialysis"
     compileSdk = flutter.compileSdkVersion

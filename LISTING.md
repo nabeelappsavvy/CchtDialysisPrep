@@ -42,6 +42,9 @@ for exam study only and is not medical or professional advice.
 Official source: Nephrology Nursing Certification Commission (NNCC) —
 CCHT certification: https://www.nncc-exam.org/certification
 
+Terms of Use (EULA): https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy Policy: https://www.appsavvy.ca/privacy.html
+
 ## Google Play (en-US)
 
 - **Title:** CCHT Exam Prep: Dialysis (mirror of iOS name)
@@ -50,6 +53,13 @@ CCHT certification: https://www.nncc-exam.org/certification
   paragraph and the official-source line, verbatim (GOV-SOURCE-LINK GATE:
   both must appear together in EVERY shipped locale; URL unchanged in
   translations).
+
+## EULA gate (2026-12-18 fleet sweep)
+
+- Terms (EULA) + Privacy lines added to the full description above
+  (standard Apple EULA + appsavvy.ca privacy) — Guideline 3.1.2 gate,
+  added after the Oraciones rejection the same day. Console read-back
+  still owed at submit (no console record yet).
 
 ## GOV-SOURCE-LINK gate status (2026-12-18)
 

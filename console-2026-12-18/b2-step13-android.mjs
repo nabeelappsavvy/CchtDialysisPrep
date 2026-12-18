@@ -1,0 +1,11 @@
+import { connectTab, sleep } from '/home/hatch/workspace/apps/jft-basic/ump-redo-2026-12-18/lib.mjs';
+const c = await connectTab('console.firebase.google.com/project/appsavvy-fleet-4', 19242);
+await c.front();
+await sleep(400);
+console.log(await c.ev(`(() => { const b = [...document.querySelectorAll('button')].filter(x => x.offsetParent !== null).find(x => (x.innerText || '').trim() === 'Add app'); if (!b) return 'NO BTN'; b.click(); return 'ADD CLICKED'; })()`));
+await sleep(3000);
+console.log(await c.ev(`(() => { const b = [...document.querySelectorAll('button')].find(e => e.getAttribute('aria-label') === 'Add Firebase to your Android app'); if (!b) return 'NO BTN'; b.click(); return 'ANDROID CLICKED'; })()`));
+await sleep(4000);
+await c.shot('b2-10-android-form.png');
+console.log(await c.ev(`(() => [...document.querySelectorAll('input')].filter(i => i.offsetParent !== null).map(i => (i.type || '') + ' ph=' + (i.placeholder || '') + ' name=' + (i.name || '')).join('\\n'))()`));
+c.ws.close();
