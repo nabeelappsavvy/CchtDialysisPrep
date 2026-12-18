@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import 'blueprint.dart';
 import 'config.dart';
+import 'progress.dart';
 
 void main() => runApp(const CchtApp());
 
@@ -53,11 +54,18 @@ class _HomeScreenState extends State<HomeScreen> {
   // or reset scroll (QA 2026-12-17).
   late Future<List<Question>> _bankFuture;
   bool _pushing = false;
+  ProgressStore? _progress;
 
   @override
   void initState() {
     super.initState();
     _bankFuture = loadBank();
+    _reloadProgress();
+  }
+
+  Future<void> _reloadProgress() async {
+    final store = await ProgressStore.load();
+    if (mounted) setState(() => _progress = store);
   }
 
   void _retry() => setState(() => _bankFuture = loadBank());
@@ -68,6 +76,8 @@ class _HomeScreenState extends State<HomeScreen> {
     await Navigator.push(
         context, MaterialPageRoute(builder: (_) => screen));
     _pushing = false;
+    // A finished session may have changed the missed deck / counts.
+    _reloadProgress();
   }
 
   @override
@@ -153,6 +163,45 @@ class _HomeScreenState extends State<HomeScreen> {
                 )),
                 icon: const Icon(Icons.shuffle),
                 label: const Text('Mixed practice · 20 questions'),
+              ),
+              const SizedBox(height: 16),
+              Text('Missed-question deck',
+                  style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              Card(
+                child: Padding(
+                  padding: const EdgeInsets.all(12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(_progress == null
+                          ? 'Questions you miss are saved here for '
+                              're-practice.'
+                          : _progress!.missedIds.isEmpty
+                              ? 'Nothing waiting. Questions you miss in '
+                                  'practice are saved here for '
+                                  're-practice — answer one correctly '
+                                  'and it leaves the deck.'
+                              : '${_progress!.missedIds.length} '
+                                  'question(s) waiting. Re-practice '
+                                  'clears each one you answer '
+                                  'correctly.'),
+                      const SizedBox(height: 8),
+                      OutlinedButton.icon(
+                        onPressed: _progress == null ||
+                                _progress!.missedIds.isEmpty
+                            ? null
+                            : () => _push(PracticeScreen(
+                                  title: 'Missed deck · re-practice',
+                                  questions:
+                                      _progress!.missedQuestions(bank),
+                                )),
+                        icon: const Icon(Icons.replay),
+                        label: const Text('Re-practice missed deck'),
+                      ),
+                    ],
+                  ),
+                ),
               ),
               const SizedBox(height: 16),
               Text('Full mock exam',
@@ -283,6 +332,13 @@ class _PracticeScreenState extends State<PracticeScreen> {
     if (_finished) return; // timer expiry + tap race / double-tap
     _finished = true;
     _timer?.cancel();
+    // Persist the session (missed deck + counts) WITHOUT blocking the
+    // results navigation: fire-and-forget, and ProgressStore is
+    // best-effort/never-throws by design. (Awaiting the platform
+    // channel here delayed results navigation — QA probes C26/C27/C30
+    // caught it 2026-12-18.)
+    ProgressStore.load().then((store) => store.recordSession(
+        questions: widget.questions, answers: Map.of(_answers)));
     Navigator.pushReplacement(
       context,
       MaterialPageRoute(

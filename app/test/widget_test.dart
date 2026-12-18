@@ -3,10 +3,12 @@
 // here — scaffold defect caught 2026-12-18).
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:ccht_dialysis/main.dart';
 
 void main() {
+  setUp(() => SharedPreferences.setMockInitialValues({}));
   testWidgets('Home loads the bank and shows the draft banner',
       (WidgetTester tester) async {
     // The bank loads from a real asset bundle, which needs real async
