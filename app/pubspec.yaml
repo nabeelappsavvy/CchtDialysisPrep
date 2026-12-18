@@ -1,0 +1,26 @@
+name: ccht_dialysis
+description: "CCHT Dialysis exam prep (bench build-ahead). Blueprint-weighted practice and full-mock structure for the NNCC CCHT exam. Independent study tool; not affiliated with NNCC."
+publish_to: "none"
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.0
+
+# Bench build-ahead: intentionally NO account-bound dependencies yet.
+# TODO(account): after AppSavvy/Airtech assignment add RevenueCat,
+# google_mobile_ads, Firebase Analytics/Crashlytics, notifications
+# (fail-closed retention), shared_preferences persistence, url_launcher.
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/questions.json

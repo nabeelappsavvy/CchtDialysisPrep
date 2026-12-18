@@ -1,0 +1,591 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart
+00:00 +0: C01 bank shape: 400 draft, all pending/original, ids unique
+00:00 +1: C02 blueprint + cognitive mix inside NNCC ranges
+00:00 +2: C03 answer positions balanced 100 each
+00:00 +3: C04 correct strictly-longest near chance (<=30%)
+00:00 +4: C05 no padding-tail tell: generic tails not distractor-only
+00:00 +4 -1: C05 no padding-tail tell: generic tails not distractor-only [E]
+  Expected: a value greater than <80>
+    Actual: <0>
+     Which: is not a value greater than <80>
+  tails on correct=0 distractor=479
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 170:5                         main.<fn>
+  
+00:00 +4 -1: C06 no duplicate stems / duplicate choices within item
+00:00 +5 -1: C07 practiceAllocation clamps negative/zero session size
+00:00 +5 -2: C07 practiceAllocation clamps negative/zero session size [E]
+  Expected: true
+    Actual: <false>
+  {Area.clinical: -2, Area.technical: -1, Area.environment: -1, Area.role: -1}
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 191:5                         main.<fn>
+  
+00:00 +5 -2: C08 practiceAllocation never exceeds availability / negative avail
+00:00 +5 -3: C08 practiceAllocation never exceeds availability / negative avail [E]
+  Expected: true
+    Actual: <false>
+  {Area.clinical: 2, Area.technical: -3, Area.environment: 1, Area.role: 0}
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 203:5                         main.<fn>
+  
+00:00 +5 -3: C09 formatClock clamps negative durations
+00:00 +5 -4: C09 formatClock clamps negative durations [E]
+  Expected: '0:00:00'
+    Actual: '0:-1:-30'
+     Which: is different.
+            Expected: 0:00:00
+              Actual: 0:-1:-30
+                        ^
+             Differ at offset 2
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 208:5                         main.<fn>
+  
+00:00 +5 -4: C10 scoreAnswers dedupes duplicate question ids
+00:00 +5 -5: C10 scoreAnswers dedupes duplicate question ids [E]
+  Expected: <2>
+    Actual: <3>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 214:5                         main.<fn>
+  
+00:00 +5 -5: C11 MockReadiness dedupes approved ids (no unlock by copies)
+00:00 +5 -6: C11 MockReadiness dedupes approved ids (no unlock by copies) [E]
+  Expected: false
+    Actual: <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 223:5                         main.<fn>
+  
+00:00 +5 -6: C12 isValid rejects duplicate/empty choices, bad cognitive/activity
+00:00 +5 -7: C12 isValid rejects duplicate/empty choices, bad cognitive/activity [E]
+  Expected: false
+    Actual: <true>
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 227:5                         main.<fn>
+  
+00:00 +5 -7: C13 fromJson tolerates type drift -> invalid, never throws
+00:00 +5 -8: C13 fromJson tolerates type drift -> invalid, never throws [E]
+  Expected: return normally
+    Actual: <Closure: () => Question>
+     Which: threw ArgumentError:<Invalid argument (name): No enum value with that name: "cardiac">
+  {id: C01, area: cardiac, activity: Recognize and respond to intradialytic hypotension, cognitive: application, stem: Mid-treatment a patient becomes dizzy, nauseated and sweaty, and the blood pressure has fallen sharply. What is the technician's first response?, choices: [Stop ultrafiltration, position the patient supine with legs elevated if tolerated, and notify the RN, Raise the blood pump speed to improve circulation, Increase the ultrafiltration rate to finish sooner, Give the patient a large meal and continue unchanged], correctIndex: 0, rationale: Symptomatic hypotension calls for stopping fluid removal, improving venous return by positioning, and prompt RN notification; saline or other treatment follows facility protocol and RN direction., sourceRef: MEI Core Curriculum for the Dialysis Technician — intradialytic complications, original: true, smeReview: pending}
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 248:7                         main.<fn>
+  
+00:00 +5 -8: C14 fromJson normalizes smeReview case/whitespace
+00:00 +5 -9: C14 fromJson normalizes smeReview case/whitespace [E]
+  Expected: 'approved'
+    Actual: ' Approved '
+     Which: is different.
+            Expected: approved
+              Actual:  Approved  ...
+                      ^
+             Differ at offset 0
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 260:5                         main.<fn>
+  
+00:00 +5 -9: C15 config bank status is not stale SEED
+00:00 +5 -10: C15 config bank status is not stale SEED [E]
+  Expected: not contains 'SEED'
+    Actual: 'SEED_SME_REVIEW_PENDING'
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/probes_test.dart 264:5                         main.<fn>
+  
+00:00 +5 -10: C16 home: mock locked + deficit + disclaimer, no count claim
+00:01 +6 -10: C17 home rebuild does not reload bank / flash spinner
+00:02 +7 -10: C18 double-tap area tile pushes one practice screen
+
+Warning: A call to tap() with finder "Found 1 widget with text "Clinical": [
+  Text("Clinical", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(171.0, 588.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#c26c8 relayoutBoundary=up19
+The hit test result at that offset is: HitTestResult(RenderPointerListener#7bd4d@Offset(171.0, 588.0), RenderSemanticsAnnotations#11bd2@Offset(171.0, 588.0), RenderCustomPaint#d18d4@Offset(171.0, 588.0), RenderSemanticsAnnotations#7ab5f@Offset(171.0, 588.0), RenderSemanticsAnnotations#45bb1@Offset(171.0, 588.0), RenderSemanticsAnnotations#2f88c@Offset(171.0, 588.0), RenderTapRegionSurface#4b821@Offset(171.0, 588.0), RenderSemanticsAnnotations#707b8@Offset(171.0, 588.0), RenderSemanticsAnnotations#52171@Offset(171.0, 588.0), HitTestEntry<HitTestTarget>#1c7e7(_ReusableRenderView#299c0), HitTestEntry<HitTestTarget>#c5cb8(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:300:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:02 +8 -10: C19 mixed practice is interleaved, not 10 clinical first
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing Question 2 of 20: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:315:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 315
+The test description was:
+  C19 mixed practice is interleaved, not 10 clinical first
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:04 +8 -11: C19 mixed practice is interleaved, not 10 clinical first [E]
+  Test failed. See exception logs above.
+  The test description was: C19 mixed practice is interleaved, not 10 clinical first
+  
+00:04 +8 -11: C20 area practice does not always start at C01
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextWidgetFinder:<Found 1 widget with text "Mid-treatment a patient becomes dizzy,
+nauseated and sweaty, and the blood pressure has fallen sharply. What is the technician's first
+response?": [
+            Text("Mid-treatment a patient becomes dizzy, nauseated and sweaty, and the blood
+pressure has fallen sharply. What is the technician's first response?", debugLabel: (englishLike
+titleMedium 2021).merge((blackMountainView titleMedium).apply), inherit: false, color: Color(alpha:
+1.0000, red: 0.0863, green: 0.1137, blue: 0.1137, colorSpace: ColorSpace.sRGB), family: Roboto,
+size: 16.0, weight: 500, letterSpacing: 0.1, baseline: alphabetic, height: 1.5x,
+leadingDistribution: even, decoration: Color(alpha: 1.0000, red: 0.0863, green: 0.1137, blue:
+0.1137, colorSpace: ColorSpace.sRGB) TextDecoration.none, dependencies: [DefaultSelectionStyle,
+DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:343:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 343
+The test description was:
+  C20 area practice does not always start at C01
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +8 -12: C20 area practice does not always start at C01 [E]
+  Test failed. See exception logs above.
+  The test description was: C20 area practice does not always start at C01
+  
+00:05 +8 -12: C21 practice Next is gated until answer checked
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing Question 1 of 2: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:360:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 360
+The test description was:
+  C21 practice Next is gated until answer checked
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:05 +8 -13: C21 practice Next is gated until answer checked [E]
+  Test failed. See exception logs above.
+  The test description was: C21 practice Next is gated until answer checked
+  
+00:05 +8 -13: C22 double-tap Next advances exactly one question
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextContainingWidgetFinder:<Found 0 widgets with text containing Question 2 of 3: []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:391:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 391
+The test description was:
+  C22 double-tap Next advances exactly one question
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +8 -14: C22 double-tap Next advances exactly one question [E]
+  Test failed. See exception logs above.
+  The test description was: C22 double-tap Next advances exactly one question
+  
+00:06 +8 -14: C23 mock Previous returns with answer preserved
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: exactly one matching candidate
+  Actual: _TextWidgetFinder:<Found 0 widgets with text "Previous": []>
+   Which: means none were found but one was expected
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:404:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 404
+The test description was:
+  C23 mock Previous returns with answer preserved
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +8 -15: C23 mock Previous returns with answer preserved [E]
+  Test failed. See exception logs above.
+  The test description was: C23 mock Previous returns with answer preserved
+  
+00:06 +8 -15: C24 choice tile exposes selected state
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: true
+  Actual: <false>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:419:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 419
+The test description was:
+  C24 choice tile exposes selected state
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:06 +8 -16: C24 choice tile exposes selected state [E]
+  Test failed. See exception logs above.
+  The test description was: C24 choice tile exposes selected state
+  
+00:06 +8 -16: C25 next question starts scrolled to top
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: <0>
+  Actual: <116.0>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:439:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 439
+The test description was:
+  C25 next question starts scrolled to top
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:07 +8 -17: C25 next question starts scrolled to top [E]
+  Test failed. See exception logs above.
+  The test description was: C25 next question starts scrolled to top
+  
+00:07 +8 -17: C26 mock timer expiry finishes to results once
+00:07 +9 -17: C27 double-tap See results pushes one results screen
+
+Warning: A call to tap() with finder "Found 1 widget with text "See results": [
+  Text("See results", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(195.0, 676.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#54e67 relayoutBoundary=up18
+The hit test result at that offset is: HitTestResult(RenderPointerListener#48a17@Offset(195.0, 676.0), RenderSemanticsAnnotations#7d3be@Offset(195.0, 676.0), RenderCustomPaint#0bd19@Offset(195.0, 676.0), RenderSemanticsAnnotations#b8785@Offset(195.0, 676.0), RenderSemanticsAnnotations#82906@Offset(195.0, 676.0), RenderSemanticsAnnotations#aad01@Offset(195.0, 676.0), RenderTapRegionSurface#3083b@Offset(195.0, 676.0), RenderSemanticsAnnotations#68a44@Offset(195.0, 676.0), RenderSemanticsAnnotations#32ec6@Offset(195.0, 676.0), HitTestEntry<HitTestTarget>#b6ecc(_ReusableRenderView#299c0), HitTestEntry<HitTestTarget>#b1eec(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:464:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:07 +10 -17: C28 reveal shows rationale; answer locked after reveal
+00:07 +11 -17: C29 empty practice shows empty state, no crash
+00:07 +12 -17: C30 results distinguishes not-answered from wrong answer
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2488:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:511:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  C30 results distinguishes not-answered from wrong answer
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +12 -18: C30 results distinguishes not-answered from wrong answer [E]
+  Test failed. See exception logs above.
+  The test description was: C30 results distinguishes not-answered from wrong answer
+  
+00:08 +12 -18: C31 exam info NNCC address is selectable/copyable
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following StateError was thrown running a test:
+Bad state: No element
+
+When the exception was thrown, this was the stack:
+#0      Iterable.single (dart:core/iterable.dart:694:25)
+#1      WidgetController.element (package:flutter_test/src/controller.dart:887:30)
+#2      WidgetController.dragUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2488:38)
+<asynchronous suspension>
+#3      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#4      WidgetController.scrollUntilVisible.<anonymous closure> (package:flutter_test/src/controller.dart:2438:7)
+<asynchronous suspension>
+#5      TestAsyncUtils.guard.<anonymous closure> (package:flutter_test/src/test_async_utils.dart:130:27)
+<asynchronous suspension>
+#6      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:519:5)
+<asynchronous suspension>
+#7      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#8      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+The test description was:
+  C31 exam info NNCC address is selectable/copyable
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:08 +12 -19: C31 exam info NNCC address is selectable/copyable [E]
+  Test failed. See exception logs above.
+  The test description was: C31 exam info NNCC address is selectable/copyable
+  
+00:08 +12 -19: C32 home no overflow/truncation 320 ts1.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:537:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 537
+The test description was:
+  C32 home no overflow/truncation 320 ts1.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +12 -20: C32 home no overflow/truncation 320 ts1.0 [E]
+  Test failed. See exception logs above.
+  The test description was: C32 home no overflow/truncation 320 ts1.0
+  
+00:09 +12 -20: C33 practice longest item no overflow 320 ts1.0
+00:09 +13 -20: C34 exam info no overflow 320 ts1.0
+00:09 +14 -20: C35 results no overflow 320 ts1.0
+00:09 +15 -20: C32 home no overflow/truncation 320 ts2.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:537:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 537
+The test description was:
+  C32 home no overflow/truncation 320 ts2.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:09 +15 -21: C32 home no overflow/truncation 320 ts2.0 [E]
+  Test failed. See exception logs above.
+  The test description was: C32 home no overflow/truncation 320 ts2.0
+  
+00:09 +15 -21: C33 practice longest item no overflow 320 ts2.0
+00:09 +16 -21: C34 exam info no overflow 320 ts2.0
+00:09 +17 -21: C35 results no overflow 320 ts2.0
+00:09 +18 -21: C32 home no overflow/truncation 320 ts3.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:537:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 537
+The test description was:
+  C32 home no overflow/truncation 320 ts3.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +18 -22: C32 home no overflow/truncation 320 ts3.0 [E]
+  Test failed. See exception logs above.
+  The test description was: C32 home no overflow/truncation 320 ts3.0
+  
+00:10 +18 -22: C33 practice longest item no overflow 320 ts3.0
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: null
+  Actual: FlutterError:<A RenderFlex overflowed by 33 pixels on the right.>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:556:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 556
+The test description was:
+  C33 practice longest item no overflow 320 ts3.0
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +18 -23: C33 practice longest item no overflow 320 ts3.0 [E]
+  Test failed. See exception logs above.
+  The test description was: C33 practice longest item no overflow 320 ts3.0
+  
+00:10 +18 -23: C34 exam info no overflow 320 ts3.0
+00:10 +19 -23: C35 results no overflow 320 ts3.0
+00:10 +20 -23: C36 practice buttons not clipped 320 ts3
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: false
+  Actual: <true>
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:596:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 596
+The test description was:
+  C36 practice buttons not clipped 320 ts3
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:10 +20 -24: C36 practice buttons not clipped 320 ts3 [E]
+  Test failed. See exception logs above.
+  The test description was: C36 practice buttons not clipped 320 ts3
+  
+00:10 +20 -24: C37 iPad home content width constrained (not full-bleed)
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: a value less than or equal to <800>
+  Actual: <1024.0>
+   Which: is not a value less than or equal to <800>
+ListView 1024.0
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart:604:5)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart line 604
+The test description was:
+  C37 iPad home content width constrained (not full-bleed)
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:11 +20 -25: C37 iPad home content width constrained (not full-bleed) [E]
+  Test failed. See exception logs above.
+  The test description was: C37 iPad home content width constrained (not full-bleed)
+  
+00:11 +20 -25: C38 landscape practice no overflow
+00:11 +21 -25: C39 primary buttons meet 48dp tap target
+00:11 +22 -25: C40 dark mode home + practice no exception
+00:12 +23 -25: Some tests failed.
+
+Failing tests:
+  /home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart: C05 no padding-tail tell: generic tails not distractor-only
+  /home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart: C07 practiceAllocation clamps negative/zero session size
+  /home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart: C08 practiceAllocation never exceeds availability / negative avail
+  /home/hatch/workspace/qa-scratch-ccht-0755/pristine/test/probes_test.dart: C09 formatClock clamps negative durations
+  ... and 21 more

@@ -1,0 +1,102 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart
+00:00 +0: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: mock targets sum to 150 and sit inside blueprint ranges
+00:00 +1: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: scoring vs approx 74% line: 111/150 at line, 110 below
+00:00 +2: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: per-area breakdown and weakest area
+00:00 +3: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: full mock stays locked until SME-approved bank meets targets
+00:00 +4: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: blueprint-weighted practice allocation
+00:00 +5: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/blueprint_test.dart: clock formatting for 3h mock
+00:00 +6: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C01 bank shape: 400 draft, all pending/original, ids unique
+00:00 +7: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C02 blueprint + cognitive mix inside NNCC ranges
+00:00 +8: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C03 answer positions balanced 100 each
+00:00 +9: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C04 correct strictly-longest near chance (<=30%)
+00:00 +10: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C05 no padding-tail tell: generic tails not distractor-only
+00:00 +11: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C06 no duplicate stems / duplicate choices within item
+00:00 +12: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C07 practiceAllocation clamps negative/zero session size
+00:00 +13: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C08 practiceAllocation never exceeds availability / negative avail
+00:00 +14: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C09 formatClock clamps negative durations
+00:00 +15: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C10 scoreAnswers dedupes duplicate question ids
+00:00 +16: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C11 MockReadiness dedupes approved ids (no unlock by copies)
+00:00 +17: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C12 isValid rejects duplicate/empty choices, bad cognitive/activity
+00:00 +18: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C13 fromJson tolerates type drift -> invalid, never throws
+00:00 +19: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C14 fromJson normalizes smeReview case/whitespace
+00:00 +20: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C15 config bank status is not stale SEED
+00:00 +21: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C16 home: mock locked + deficit + disclaimer, no count claim
+00:02 +22: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C17 home rebuild does not reload bank / flash spinner
+00:02 +23: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C18 double-tap area tile pushes one practice screen
+
+Warning: A call to tap() with finder "Found 1 widget with text "Clinical": [
+  Text("Clinical", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+]" derived an Offset (Offset(171.0, 608.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#97d1d relayoutBoundary=up19
+The hit test result at that offset is: HitTestResult(RenderPointerListener#5380f@Offset(171.0, 608.0), RenderSemanticsAnnotations#659bc@Offset(171.0, 608.0), RenderCustomPaint#e23d6@Offset(171.0, 608.0), RenderSemanticsAnnotations#f32e8@Offset(171.0, 608.0), RenderSemanticsAnnotations#dc90b@Offset(171.0, 608.0), RenderSemanticsAnnotations#3650c@Offset(171.0, 608.0), RenderTapRegionSurface#09102@Offset(171.0, 608.0), RenderSemanticsAnnotations#78d6f@Offset(171.0, 608.0), RenderSemanticsAnnotations#89892@Offset(171.0, 608.0), HitTestEntry<HitTestTarget>#a35f3(_ReusableRenderView#3d8e8), HitTestEntry<HitTestTarget>#c2fc2(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart:300:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:03 +24: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C19 mixed practice is interleaved, not 10 clinical first
+00:04 +25: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C20 area practice does not always start at C01
+00:04 +26: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C21 practice Next is gated until answer checked
+00:04 +27: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C22 double-tap Next advances exactly one question
+00:04 +28: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C23 mock Previous returns with answer preserved
+00:05 +29: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C24 choice tile exposes selected state
+00:05 +30: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C25 next question starts scrolled to top
+00:05 +31: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C26 mock timer expiry finishes to results once
+00:05 +32: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C27 double-tap See results pushes one results screen
+
+Warning: A call to tap() with finder "Found 1 widget with text "See results": [
+  Text("See results", dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery, _ScrollableScope]),
+]" derived an Offset (Offset(195.0, 702.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderParagraph#26935 relayoutBoundary=up18
+The hit test result at that offset is: HitTestResult(RenderPointerListener#3786a@Offset(195.0, 702.0), RenderSemanticsAnnotations#05a95@Offset(195.0, 702.0), RenderCustomPaint#a7ab7@Offset(195.0, 702.0), RenderSemanticsAnnotations#aaae8@Offset(195.0, 702.0), RenderSemanticsAnnotations#31b33@Offset(195.0, 702.0), RenderSemanticsAnnotations#05db9@Offset(195.0, 702.0), RenderTapRegionSurface#4285b@Offset(195.0, 702.0), RenderSemanticsAnnotations#175c7@Offset(195.0, 702.0), RenderSemanticsAnnotations#bbd10@Offset(195.0, 702.0), HitTestEntry<HitTestTarget>#10079(_ReusableRenderView#3d8e8), HitTestEntry<HitTestTarget>#ea487(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure> (file:///home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart:464:13)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:05 +33: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C28 reveal shows rationale; answer locked after reveal
+00:05 +34: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C29 empty practice shows empty state, no crash
+00:05 +35: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C30 results distinguishes not-answered from wrong answer
+00:06 +36: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C31 exam info NNCC address is selectable/copyable
+00:06 +37: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C32 home no overflow/truncation 320 ts1.0
+00:06 +38: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C33 practice longest item no overflow 320 ts1.0
+00:06 +39: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C34 exam info no overflow 320 ts1.0
+00:06 +40: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C35 results no overflow 320 ts1.0
+00:06 +41: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C32 home no overflow/truncation 320 ts2.0
+00:07 +42: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C33 practice longest item no overflow 320 ts2.0
+00:07 +43: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C34 exam info no overflow 320 ts2.0
+00:07 +44: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C35 results no overflow 320 ts2.0
+00:07 +45: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C32 home no overflow/truncation 320 ts3.0
+00:07 +46: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C33 practice longest item no overflow 320 ts3.0
+00:07 +47: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C34 exam info no overflow 320 ts3.0
+00:07 +48: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C35 results no overflow 320 ts3.0
+00:08 +49: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C36 practice buttons not clipped 320 ts3
+00:08 +50: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C37 iPad home content width constrained (not full-bleed)
+00:08 +51: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C38 landscape practice no overflow
+00:08 +52: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C39 primary buttons meet 48dp tap target
+00:08 +53: /home/hatch/workspace/qa-scratch-ccht-0755/work/test/probes_test.dart: C40 dark mode home + practice no exception
+00:09 +54: All tests passed!

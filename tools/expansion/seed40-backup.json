@@ -1,0 +1,726 @@
+{
+  "bankVersion": "seed-0.1.0",
+  "status": "SEED ONLY \u2014 original draft items, SME review pending. Not a full bank; no count or pass claim may be made from this file.",
+  "questions": [
+    {
+      "id": "C01",
+      "area": "clinical",
+      "activity": "Recognize and respond to intradialytic hypotension",
+      "cognitive": "application",
+      "stem": "Mid-treatment a patient becomes dizzy, nauseated and sweaty, and the blood pressure has fallen sharply. What is the technician's first response?",
+      "choices": [
+        "Raise the blood pump speed to improve circulation",
+        "Stop ultrafiltration, position the patient supine with legs elevated if tolerated, and notify the RN",
+        "Increase the ultrafiltration rate to finish sooner",
+        "Give the patient a large meal and continue unchanged"
+      ],
+      "correctIndex": 1,
+      "rationale": "Symptomatic hypotension calls for stopping fluid removal, improving venous return by positioning, and prompt RN notification; saline or other treatment follows facility protocol and RN direction.",
+      "sourceRef": "MEI Core Curriculum for the Dialysis Technician \u2014 intradialytic complications",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C02",
+      "area": "clinical",
+      "activity": "Respond to muscle cramps during treatment",
+      "cognitive": "application",
+      "stem": "A patient develops painful calf cramps while a large ultrafiltration goal is running. What should the technician do first?",
+      "choices": [
+        "Increase ultrafiltration so treatment ends early",
+        "Tell the patient cramps are expected and take no action",
+        "Reduce or stop ultrafiltration and notify the RN",
+        "Lower the dialysate sodium without an order"
+      ],
+      "correctIndex": 2,
+      "rationale": "Cramps are commonly linked to rapid fluid removal. Slowing or stopping ultrafiltration and notifying the RN is the safe first step; further measures follow protocol/orders.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 intradialytic complications",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C03",
+      "area": "clinical",
+      "activity": "Assess vascular access before cannulation",
+      "cognitive": "application",
+      "stem": "Before cannulation you cannot feel a thrill or hear a bruit over a patient's fistula. What should you do?",
+      "choices": [
+        "Apply a tight tourniquet for 10 minutes and retry",
+        "Use a larger needle to overcome resistance",
+        "Cannulate anyway and see if blood flow starts",
+        "Do not cannulate; notify the RN promptly"
+      ],
+      "correctIndex": 3,
+      "rationale": "Loss of thrill/bruit can signal access thrombosis or severe stenosis. The access must be assessed by the RN/provider before any cannulation attempt.",
+      "sourceRef": "MEI Core Curriculum \u2014 vascular access assessment",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C04",
+      "area": "clinical",
+      "activity": "Recognize access infection signs",
+      "cognitive": "application",
+      "stem": "A graft site is red, warm, swollen and draining. The patient also reports fever. What is the correct action?",
+      "choices": [
+        "Cannulate through the reddest area to drain it",
+        "Cover it with a warm compress and start treatment",
+        "Apply topical antibiotic and proceed as usual",
+        "Do not cannulate the affected area; report findings to the RN immediately"
+      ],
+      "correctIndex": 3,
+      "rationale": "Redness, warmth, swelling, drainage and fever suggest access infection, which can become bloodstream infection. Avoid cannulating the site and escalate immediately.",
+      "sourceRef": "CMS ESRD Interpretive Guidance \u2014 infection control / access care",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C05",
+      "area": "clinical",
+      "activity": "Assess fluid status",
+      "cognitive": "comprehension",
+      "stem": "Which set of findings most suggests fluid overload before treatment?",
+      "choices": [
+        "Shortness of breath, edema, crackles and weight well above target",
+        "Weight below target, dry mucous membranes, thirst",
+        "Low blood pressure and muscle cramps",
+        "Itching and restless legs only"
+      ],
+      "correctIndex": 0,
+      "rationale": "Excess fluid typically shows as interdialytic weight gain, edema, hypertension and pulmonary symptoms such as dyspnea and crackles.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 fluid assessment",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C06",
+      "area": "clinical",
+      "activity": "Recognize hyperkalemia risk",
+      "cognitive": "application",
+      "stem": "A patient who missed two treatments reports weakness, and the ECG shows peaked T waves. What is the priority?",
+      "choices": [
+        "Give a potassium supplement",
+        "Notify the RN/provider immediately \u2014 possible hyperkalemia",
+        "Encourage a high-potassium meal before treatment",
+        "Schedule routine treatment next week"
+      ],
+      "correctIndex": 1,
+      "rationale": "Missed treatments plus weakness and peaked T waves point to dangerous hyperkalemia, a cardiac emergency requiring immediate escalation.",
+      "sourceRef": "MEI Core Curriculum \u2014 electrolyte emergencies",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C07",
+      "area": "clinical",
+      "activity": "Anticoagulation purpose and risk",
+      "cognitive": "knowledge",
+      "stem": "Why is heparin commonly used during hemodialysis?",
+      "choices": [
+        "To increase ultrafiltration",
+        "To lower the patient's potassium",
+        "To disinfect the dialyzer",
+        "To prevent clotting in the extracorporeal circuit"
+      ],
+      "correctIndex": 3,
+      "rationale": "Heparin anticoagulates blood in the circuit to prevent dialyzer/line clotting; the trade-off is increased bleeding risk, so dose follows prescription/protocol.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 anticoagulation",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C08",
+      "area": "clinical",
+      "activity": "Troubleshoot arterial pressure alarms",
+      "cognitive": "application",
+      "stem": "The arterial (pre-pump) pressure becomes very negative and alarms repeatedly. What should you check first?",
+      "choices": [
+        "Needle position, kinks/clamps and access blood flow",
+        "Dialysate temperature setting",
+        "The patient's phosphate binder dose",
+        "Room temperature"
+      ],
+      "correctIndex": 0,
+      "rationale": "Very negative arterial pressure means the pump cannot draw blood freely \u2014 commonly needle position, kinked/clamped lines or poor access flow. Check the access circuit and notify the RN if unresolved.",
+      "sourceRef": "MEI Core Curriculum \u2014 pressure monitoring / troubleshooting",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C09",
+      "area": "clinical",
+      "activity": "Troubleshoot venous pressure alarms",
+      "cognitive": "application",
+      "stem": "Venous pressure rises steadily during treatment with visible clotting in the venous chamber. The most likely problem is:",
+      "choices": [
+        "Clotting or obstruction downstream of the venous chamber / needle problem",
+        "Conductivity too low",
+        "Dialysate too cold",
+        "Patient drank too much water"
+      ],
+      "correctIndex": 0,
+      "rationale": "Rising venous pressure with chamber clotting suggests clot formation or obstruction in the return path, including needle position/infiltration. Follow protocol and notify the RN.",
+      "sourceRef": "MEI Core Curriculum \u2014 pressure monitoring / troubleshooting",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C10",
+      "area": "clinical",
+      "activity": "Respond to needle infiltration",
+      "cognitive": "application",
+      "stem": "During treatment the access arm swells, feels cool and the patient reports pain at the needle site. What should you do?",
+      "choices": [
+        "Increase blood pump speed to push through",
+        "Remove the venous needle and restart immediately in the swelling",
+        "Stop the blood pump, clamp as per protocol, and notify the RN; do not reinfuse through the infiltrated needle",
+        "Apply heat and continue treatment unchanged"
+      ],
+      "correctIndex": 2,
+      "rationale": "Swelling, coolness and pain indicate infiltration. Stop the pump to limit blood leaking into tissue, follow facility protocol and notify the RN.",
+      "sourceRef": "MEI Core Curriculum \u2014 cannulation complications",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C11",
+      "area": "clinical",
+      "activity": "Respond to air-detector alarm",
+      "cognitive": "application",
+      "stem": "The air detector alarms and air is visible in the venous line. What is the correct immediate action?",
+      "choices": [
+        "Silence the alarm and continue",
+        "Open the line and let the air pass to the patient",
+        "Clamp the venous line, stop the blood pump and notify the RN; do not return air to the patient",
+        "Increase pump speed to clear the air faster"
+      ],
+      "correctIndex": 2,
+      "rationale": "Air in the return line is an embolism risk. Clamp, stop the pump and escalate; blood return follows protocol only after air is safely removed.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 air embolism prevention",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C12",
+      "area": "clinical",
+      "activity": "Respond to blood-leak detector alarm",
+      "cognitive": "application",
+      "stem": "The blood-leak detector alarms and dialysate looks pink. What should you do?",
+      "choices": [
+        "Return the blood quickly before it clots",
+        "Ignore it if the patient feels fine",
+        "Increase ultrafiltration to clear the dialysate",
+        "Stop the blood pump, clamp lines per protocol and notify the RN; do not return the blood until directed"
+      ],
+      "correctIndex": 3,
+      "rationale": "Pink dialysate suggests membrane rupture/blood leak with contamination and hemolysis risk. Stop, clamp and escalate; returning blood requires RN direction.",
+      "sourceRef": "MEI Core Curriculum \u2014 dialyzer complications",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C13",
+      "area": "clinical",
+      "activity": "Calculate ultrafiltration goal",
+      "cognitive": "application",
+      "stem": "Pre-treatment weight is 72.0 kg and target ('dry') weight is 70.0 kg. Ignoring rinseback and intake allowances, the basic ultrafiltration goal is:",
+      "choices": [
+        "2.0 L",
+        "0.2 L",
+        "1.0 L",
+        "4.0 L"
+      ],
+      "correctIndex": 0,
+      "rationale": "Basic UF goal = pre-weight minus target weight: 72.0 \u2212 70.0 = 2.0 kg \u2248 2.0 L, before protocol allowances for rinseback/intake.",
+      "sourceRef": "MEI Core Curriculum \u2014 ultrafiltration calculation",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C14",
+      "area": "clinical",
+      "activity": "Dialysate temperature safety",
+      "cognitive": "comprehension",
+      "stem": "Dialysate that is too hot primarily risks:",
+      "choices": [
+        "Hypokalemia",
+        "Access infection",
+        "Phosphate retention",
+        "Hemolysis (red-cell damage)"
+      ],
+      "correctIndex": 3,
+      "rationale": "Excessive dialysate temperature can hemolyze red blood cells. Temperature alarms must be resolved per protocol before/during treatment.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 dialysate safety",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C15",
+      "area": "clinical",
+      "activity": "Recognize disequilibrium symptoms",
+      "cognitive": "application",
+      "stem": "A new patient with very high urea develops headache, nausea and confusion during a first, long treatment. This most suggests:",
+      "choices": [
+        "Normal adjustment; extend the treatment",
+        "Dialysis disequilibrium syndrome \u2014 notify the RN promptly",
+        "Access stenosis",
+        "Heparin allergy"
+      ],
+      "correctIndex": 1,
+      "rationale": "Rapid urea removal in new/high-urea patients can cause cerebral edema symptoms (headache, nausea, confusion) \u2014 disequilibrium. Escalate promptly; prescription changes are provider/RN decisions.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 disequilibrium syndrome",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C16",
+      "area": "clinical",
+      "activity": "Respond to chest pain / dyspnea on treatment",
+      "cognitive": "application",
+      "stem": "A patient on dialysis suddenly reports chest pain and severe shortness of breath. What is the priority?",
+      "choices": [
+        "Increase blood flow rate",
+        "Stop ultrafiltration, stay with the patient, call the RN/emergency response and apply oxygen per protocol",
+        "Finish the last 30 minutes first",
+        "Offer food and reassess in an hour"
+      ],
+      "correctIndex": 1,
+      "rationale": "Chest pain with dyspnea may be cardiac or pulmonary emergency. Stop fluid removal, summon help immediately and support airway/oxygen per protocol.",
+      "sourceRef": "MEI Core Curriculum \u2014 emergency response",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C17",
+      "area": "clinical",
+      "activity": "Hepatitis B isolation practice",
+      "cognitive": "knowledge",
+      "stem": "Patients who are hepatitis B surface-antigen positive are dialyzed:",
+      "choices": [
+        "Only on night shift",
+        "In a separate room/area with a dedicated machine and supplies",
+        "Without gloves to save supplies",
+        "In the general area with standard precautions only"
+      ],
+      "correctIndex": 1,
+      "rationale": "HBsAg-positive patients require isolation in a separate area with dedicated machine/equipment and staff precautions per CMS/CDC guidance.",
+      "sourceRef": "CMS ESRD Interpretive Guidance \u2014 hepatitis B isolation",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C18",
+      "area": "clinical",
+      "activity": "Anemia management concepts",
+      "cognitive": "comprehension",
+      "stem": "Erythropoiesis-stimulating agents (ESAs) in dialysis patients are used to:",
+      "choices": [
+        "Stimulate red blood cell production for anemia",
+        "Lower blood pressure directly",
+        "Remove phosphate",
+        "Prevent access clotting"
+      ],
+      "correctIndex": 0,
+      "rationale": "ESAs replace deficient erythropoietin signaling to treat anemia of kidney failure; iron status and hemoglobin are monitored with therapy.",
+      "sourceRef": "Kallenbach, Review of Hemodialysis \u2014 anemia management",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C19",
+      "area": "clinical",
+      "activity": "Phosphate binder education",
+      "cognitive": "application",
+      "stem": "When should phosphate binders generally be taken to work as intended?",
+      "choices": [
+        "On an empty stomach at bedtime",
+        "Only on non-dialysis days",
+        "Immediately before cannulation",
+        "With meals/snacks containing phosphate"
+      ],
+      "correctIndex": 3,
+      "rationale": "Binders must be in the gut with food to bind dietary phosphate and prevent absorption, so they are taken with meals/snacks.",
+      "sourceRef": "MEI Core Curriculum \u2014 mineral and bone disorder",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "C20",
+      "area": "clinical",
+      "activity": "Missed-treatment risk",
+      "cognitive": "comprehension",
+      "stem": "A patient who repeatedly misses/shortens treatments is at increased risk of:",
+      "choices": [
+        "Improved dry weight",
+        "Lower potassium",
+        "Access maturation",
+        "Fluid overload and hyperkalemia"
+      ],
+      "correctIndex": 3,
+      "rationale": "Missed/shortened treatments reduce fluid and solute removal, raising risk of overload, hyperkalemia, uremic symptoms and hospitalization.",
+      "sourceRef": "CMS ESRD Interpretive Guidance \u2014 adequacy / missed treatments",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T01",
+      "area": "technical",
+      "activity": "Dialysate conductivity out of range",
+      "cognitive": "application",
+      "stem": "Before treatment, dialysate conductivity is outside the prescribed range and does not correct. What should you do?",
+      "choices": [
+        "Do not start; check concentrate connections/supply and notify the RN/biomedical staff",
+        "Start treatment; conductivity is only informational",
+        "Add water to the concentrate container",
+        "Bypass the conductivity alarm"
+      ],
+      "correctIndex": 0,
+      "rationale": "Conductivity reflects dialysate electrolyte concentration. Out-of-range dialysate can cause dangerous sodium shifts \u2014 do not start until resolved and verified.",
+      "sourceRef": "MEI Core Curriculum \u2014 dialysate composition / conductivity",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T02",
+      "area": "technical",
+      "activity": "Chlorine/chloramine breakthrough",
+      "cognitive": "application",
+      "stem": "Total chlorine testing of treated water is positive above the allowed limit. What is the correct action?",
+      "choices": [
+        "Add extra heparin",
+        "Use the water; chlorine disinfects the dialyzer",
+        "Do not use the water for dialysis; notify the RN/water-system responsible person immediately",
+        "Run treatments at lower blood flow"
+      ],
+      "correctIndex": 2,
+      "rationale": "Chlorine/chloramine breakthrough can cause hemolysis and anemia. Water must not be used until the carbon system is corrected and retested safe.",
+      "sourceRef": "AAMI water-quality standards (class reference) \u2014 chlorine/chloramine",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T03",
+      "area": "technical",
+      "activity": "Purpose of reverse osmosis",
+      "cognitive": "knowledge",
+      "stem": "In the water treatment system, reverse osmosis primarily:",
+      "choices": [
+        "Adds bicarbonate to dialysate",
+        "Removes dissolved contaminants, ions and microorganisms from feed water",
+        "Warms water to body temperature",
+        "Measures patient weight"
+      ],
+      "correctIndex": 1,
+      "rationale": "RO is the main purification step removing the bulk of dissolved solids, chemicals and microbes before dialysis use.",
+      "sourceRef": "MEI Core Curriculum \u2014 water treatment",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T04",
+      "area": "technical",
+      "activity": "Pre-treatment machine safety tests",
+      "cognitive": "comprehension",
+      "stem": "Pressure-holding and alarm tests before treatment are performed to:",
+      "choices": [
+        "Calibrate the patient's scale",
+        "Test the patient's access",
+        "Shorten treatment time",
+        "Verify the machine's safety systems work before the patient is connected"
+      ],
+      "correctIndex": 3,
+      "rationale": "Manufacturer pre-treatment tests confirm alarms, pressure monitors and safety systems function before blood is exposed to the circuit.",
+      "sourceRef": "Machine manufacturer instructions (class reference) \u2014 pre-treatment tests",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T05",
+      "area": "technical",
+      "activity": "Acid and bicarbonate concentrates",
+      "cognitive": "comprehension",
+      "stem": "Modern proportioning systems mix treated water with which concentrates to make dialysate?",
+      "choices": [
+        "Dextrose and saline only",
+        "Saline and heparin",
+        "Acid concentrate and bicarbonate concentrate",
+        "Bleach and acid"
+      ],
+      "correctIndex": 2,
+      "rationale": "Dialysate is proportioned from treated water plus acid and bicarbonate concentrates to the prescribed composition, verified by conductivity/pH checks.",
+      "sourceRef": "MEI Core Curriculum \u2014 dialysate proportioning",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T06",
+      "area": "technical",
+      "activity": "Water softener function",
+      "cognitive": "knowledge",
+      "stem": "The water softener in pretreatment mainly removes:",
+      "choices": [
+        "Chloramine",
+        "Calcium and magnesium (hardness)",
+        "Endotoxin",
+        "Bacteria"
+      ],
+      "correctIndex": 1,
+      "rationale": "Softeners exchange calcium/magnesium for sodium to protect the RO membrane from scaling; they do not disinfect or remove chloramine.",
+      "sourceRef": "MEI Core Curriculum \u2014 water pretreatment",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T07",
+      "area": "technical",
+      "activity": "Dialysate microbiological quality",
+      "cognitive": "comprehension",
+      "stem": "Routine dialysate cultures/endotoxin testing are done because contaminated dialysate can cause:",
+      "choices": [
+        "Lower ultrafiltration needs",
+        "Pyrogenic (fever/chills) reactions in patients",
+        "Improved appetite",
+        "Faster access maturation"
+      ],
+      "correctIndex": 1,
+      "rationale": "Bacterial/endotoxin contamination of dialysate can trigger pyrogenic reactions and inflammation, so systems are disinfected and monitored to AAMI limits.",
+      "sourceRef": "AAMI dialysate-quality standards (class reference)",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T08",
+      "area": "technical",
+      "activity": "What conductivity measures",
+      "cognitive": "knowledge",
+      "stem": "Dialysate conductivity is an indirect measure of:",
+      "choices": [
+        "Water temperature alone",
+        "Patient blood pressure",
+        "Total electrolyte (ion) concentration of the dialysate",
+        "Dialyzer surface area"
+      ],
+      "correctIndex": 2,
+      "rationale": "Conductivity rises with ion concentration, so it is used as a continuous proxy check that dialysate electrolytes are near prescription.",
+      "sourceRef": "MEI Core Curriculum \u2014 conductivity monitoring",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "T09",
+      "area": "technical",
+      "activity": "Carbon tank role",
+      "cognitive": "comprehension",
+      "stem": "Granular activated carbon tanks in water pretreatment are primarily there to remove:",
+      "choices": [
+        "Urea",
+        "Chlorine and chloramine",
+        "Potassium from blood",
+        "Hardness minerals"
+      ],
+      "correctIndex": 1,
+      "rationale": "Carbon adsorbs chlorine/chloramine that would otherwise damage RO membranes and hemolyze patient blood; exhaustion causes breakthrough.",
+      "sourceRef": "MEI Core Curriculum \u2014 water pretreatment / carbon",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E01",
+      "area": "environment",
+      "activity": "Hand hygiene and glove use",
+      "cognitive": "application",
+      "stem": "Between caring for two patients at adjacent stations, the technician should:",
+      "choices": [
+        "Remove gloves, perform hand hygiene, and put on new gloves",
+        "Wipe gloves with alcohol and continue",
+        "Only change gloves if blood is visible",
+        "Keep the same gloves if they look clean"
+      ],
+      "correctIndex": 0,
+      "rationale": "Gloves are single-patient/single-task. Hand hygiene plus fresh gloves between patients is core infection prevention in the dialysis unit.",
+      "sourceRef": "CMS ESRD Interpretive Guidance \u2014 infection control",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E02",
+      "area": "environment",
+      "activity": "Station disinfection between patients",
+      "cognitive": "application",
+      "stem": "After a patient leaves, the station surfaces and machine exterior should be:",
+      "choices": [
+        "Disinfected only at end of day",
+        "Cleaned and disinfected with an approved disinfectant, respecting wet contact time, before the next patient",
+        "Covered with a sheet for the next patient",
+        "Wiped with water only"
+      ],
+      "correctIndex": 1,
+      "rationale": "Between-patient disinfection with correct product and contact time prevents cross-contamination in a high blood-exposure environment.",
+      "sourceRef": "CDC/CMS dialysis infection-control guidance (class reference)",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E03",
+      "area": "environment",
+      "activity": "Sharps safety",
+      "cognitive": "application",
+      "stem": "Immediately after use, a dialysis needle should be:",
+      "choices": [
+        "Placed directly into a sharps container without recapping",
+        "Recapped with two hands",
+        "Left on the machine tray",
+        "Bent before disposal"
+      ],
+      "correctIndex": 0,
+      "rationale": "Used needles go straight into an approved sharps container; recapping is a leading cause of needlestick injury.",
+      "sourceRef": "OSHA bloodborne-pathogens standard (class reference) \u2014 sharps",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E04",
+      "area": "environment",
+      "activity": "Blood spill response",
+      "cognitive": "application",
+      "stem": "A large blood spill occurs on the floor. The correct response is to:",
+      "choices": [
+        "Use the patient's blanket to soak it up",
+        "Mop it with water while patients walk through",
+        "Wear PPE, contain and clean the spill, then disinfect per facility policy",
+        "Ignore small-looking spills"
+      ],
+      "correctIndex": 2,
+      "rationale": "Blood spills require PPE, containment, cleaning and disinfection per policy to protect patients and staff from bloodborne pathogens.",
+      "sourceRef": "OSHA / facility infection-control policy (class reference)",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E05",
+      "area": "environment",
+      "activity": "Standard precautions for HCV/HIV",
+      "cognitive": "comprehension",
+      "stem": "For patients with hepatitis C or HIV, dialysis infection control relies on:",
+      "choices": [
+        "Rigorous standard precautions for all patients; routine isolation/dedicated machines are not required for HCV/HIV",
+        "Isolation room and dedicated machine (as for hepatitis B)",
+        "No precautions if viral load is low",
+        "Double gloves only"
+      ],
+      "correctIndex": 0,
+      "rationale": "Unlike hepatitis B, HCV/HIV do not require isolation or dedicated machines; strict standard precautions and station disinfection protect everyone.",
+      "sourceRef": "CDC dialysis infection-control guidance (class reference)",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "E06",
+      "area": "environment",
+      "activity": "Chemical safety / SDS",
+      "cognitive": "application",
+      "stem": "Concentrate splashes into a staff member's eyes. The first action is to:",
+      "choices": [
+        "Flush eyes at the eyewash station per the safety data sheet and seek evaluation",
+        "Apply eye drops from a patient kit",
+        "Finish the current task, then rinse",
+        "Rub eyes with a dry towel"
+      ],
+      "correctIndex": 0,
+      "rationale": "Chemical eye exposure needs immediate prolonged flushing at the eyewash station and medical evaluation, guided by the product SDS.",
+      "sourceRef": "OSHA hazard-communication / SDS (class reference)",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "R01",
+      "area": "role",
+      "activity": "Confidentiality",
+      "cognitive": "application",
+      "stem": "A technician recognizes a dialysis patient in a public place and a friend asks why the patient goes to the clinic. The technician should:",
+      "choices": [
+        "Confirm only the treatment schedule",
+        "Post about it without using a name",
+        "Decline to share any patient information",
+        "Explain the patient's diagnosis briefly"
+      ],
+      "correctIndex": 2,
+      "rationale": "Patient information is confidential (HIPAA); even confirming treatment details to others without authorization is a violation.",
+      "sourceRef": "HIPAA privacy basics (class reference) \u2014 confidentiality",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "R02",
+      "area": "role",
+      "activity": "Documentation integrity",
+      "cognitive": "application",
+      "stem": "You realize an hour later that you forgot to chart a treatment observation. You should:",
+      "choices": [
+        "Make a late entry per facility policy, noting actual time of entry",
+        "Ask a coworker to chart it under their login",
+        "Backdate the entry so it looks on time",
+        "Leave it uncharted"
+      ],
+      "correctIndex": 0,
+      "rationale": "Records must be accurate and attributable. Late entries are identified as such per policy; backdating or charting under another login falsifies the record.",
+      "sourceRef": "CMS Conditions for Coverage (class reference) \u2014 medical records",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "R03",
+      "area": "role",
+      "activity": "Technician scope of practice",
+      "cognitive": "comprehension",
+      "stem": "Which action is outside the dialysis technician's scope and must be escalated to the RN/provider?",
+      "choices": [
+        "Documenting treatment observations",
+        "Reporting a patient's chest pain",
+        "Checking machine alarms",
+        "Independently changing the dialysate potassium prescription"
+      ],
+      "correctIndex": 3,
+      "rationale": "Technicians monitor, perform delegated tasks and recognize/report changes. Prescription changes require RN/provider orders within state/facility rules.",
+      "sourceRef": "CMS Conditions for Coverage (class reference) \u2014 staff roles",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "R04",
+      "area": "role",
+      "activity": "Patient refusal",
+      "cognitive": "application",
+      "stem": "A patient says they want to stop treatment early and leave. The technician should:",
+      "choices": [
+        "Threaten to discharge the patient from the unit",
+        "Silently disconnect without telling anyone",
+        "Physically prevent the patient from leaving",
+        "Notify the RN, listen to the patient's concerns, and document per policy"
+      ],
+      "correctIndex": 3,
+      "rationale": "Patients may refuse treatment. The technician escalates to the RN, supports informed discussion and documents; coercion is never appropriate.",
+      "sourceRef": "CMS Conditions for Coverage (class reference) \u2014 patient rights",
+      "original": true,
+      "smeReview": "pending"
+    },
+    {
+      "id": "R05",
+      "area": "role",
+      "activity": "Structured communication",
+      "cognitive": "comprehension",
+      "stem": "Using SBAR to report a deteriorating patient means communicating:",
+      "choices": [
+        "Schedule, Billing, Access, Rinseback",
+        "Situation, Background, Assessment, Recommendation",
+        "Symptoms only, without context",
+        "Whatever comes to mind first"
+      ],
+      "correctIndex": 1,
+      "rationale": "SBAR structures urgent communication \u2014 Situation, Background, Assessment, Recommendation \u2014 so the RN/provider gets complete, actionable information fast.",
+      "sourceRef": "Patient-safety communication (class reference) \u2014 SBAR",
+      "original": true,
+      "smeReview": "pending"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+# Build output / tool state (never committed)
+app/build/
+app/.dart_tool/
+app/.packages
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.metadata
+*.iml
+.DS_Store
+
+# Local safety snapshot taken before the 2026-12-18 scaffold
+backup-prescaffold-2026-12-18/
