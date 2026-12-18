@@ -6,14 +6,16 @@ version: 0.1.0+1
 environment:
   sdk: ^3.5.0
 
-# Bench build-ahead: intentionally NO account-bound dependencies yet.
-# TODO(account): after AppSavvy/Airtech assignment add RevenueCat,
-# google_mobile_ads, Firebase Analytics/Crashlytics, notifications
-# (fail-closed retention), shared_preferences persistence, url_launcher.
+# Bench build-ahead. google_mobile_ads added at the B3 console step
+# (2026-12-18) with the production AdMob IDs in lib/config.dart.
+# TODO(account): RevenueCat + Firebase wiring already landed via the
+# console lanes (config only); remaining: notifications (fail-closed
+# retention).
 dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: ^1.0.8
+  google_mobile_ads: ^7.0.0
   url_launcher: ^6.3.2
   shared_preferences: ^2.5.6
 

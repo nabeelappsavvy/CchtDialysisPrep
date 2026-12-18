@@ -1,5 +1,8 @@
+import 'dart:io' show Platform;
+
 /// Bench configuration. Pricing is still a placeholder (Gary/owner lock
-/// owed): no ad unit, product id or price is invented in this file.
+/// owed): no product id or price is invented in this file. AdMob IDs are
+/// the production values created at the B3 console step (2026-12-18).
 class AppConfig {
   /// Account LOCKED for bench purposes: AppSavvy (GQ Lead bench
   /// assignment 2026-12-18; formal Gary/owner lock still owed on
@@ -15,6 +18,21 @@ class AppConfig {
   /// lock (Gary/owner), so no paywall can sell anything in this build.
   static const String rcIosPublicKey = 'appl_iWeFRaqKTXoeqkaxMkGJLrmPISm';
   static const String rcAndroidPublicKey = 'goog_VjkoNudEnZSmtRCqPqRyvDNBwrD';
+
+  // Prod AdMob units (pub-8563560653288486, created 2026-12-18, CONSOLE.md).
+  // App IDs live in Info.plist (GADApplicationIdentifier) and
+  // AndroidManifest.xml (APPLICATION_ID).
+  static const _iosBanner = 'ca-app-pub-8563560653288486/1783641214';
+  static const _iosInterstitial = 'ca-app-pub-8563560653288486/1042597154';
+  static const _androidBanner = 'ca-app-pub-8563560653288486/2178072082';
+  static const _androidInterstitial = 'ca-app-pub-8563560653288486/3094045420';
+  static bool get usingTestAdIds => false;
+  static String get bannerUnit => Platform.isIOS ? _iosBanner : _androidBanner;
+  static String get interstitialUnit =>
+      Platform.isIOS ? _iosInterstitial : _androidInterstitial;
+
+  /// Fleet rule: interstitial cap 1 per 3 minutes, premium = zero ads.
+  static const interstitialCapSeconds = 180;
 
   /// TODO(pricing): Gary locks price/trial/lifetime. Hunt framing was
   /// $9.99/mo vs $24.99/mo heads; shelf also shows weekly-first pricing.
