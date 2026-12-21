@@ -321,13 +321,24 @@ List<Question> _interleave(Map<Area, List<Question>> queues) {
   return out;
 }
 
+/// First copy of an id wins (QA 2026-12-21): session builders dedupe
+/// exactly like parseBankJson / scoreAnswers / MockReadiness, so a
+/// bank list carrying duplicate ids can never deal the same question
+/// twice in one session or shrink a mock's scored total.
+List<Question> _dedupById(List<Question> qs) {
+  final seen = <String>{};
+  return [for (final q in qs) if (seen.add(q.id)) q];
+}
+
 /// Area practice in shuffled order (never always starting at item 1).
 List<Question> areaSession(List<Question> bank, Area area, {Random? random}) =>
-    _shuffled(bank.where((q) => q.area == area).toList(), random ?? Random());
+    _shuffled(_dedupById(bank.where((q) => q.area == area).toList()),
+        random ?? Random());
 
 /// Blueprint-weighted mixed session: shuffled within area, interleaved.
 List<Question> weightedSession(List<Question> bank, int size,
     {Random? random}) {
+  bank = _dedupById(bank);
   final rng = random ?? Random();
   final available = {
     for (final a in Area.values) a: bank.where((q) => q.area == a).length
@@ -343,6 +354,7 @@ List<Question> weightedSession(List<Question> bank, int size,
 
 /// Full-mock assembly: SME-approved only, shuffled + interleaved.
 List<Question> mockQuestions(List<Question> bank, {Random? random}) {
+  bank = _dedupById(bank);
   final rng = random ?? Random();
   return _interleave({
     for (final a in Area.values)

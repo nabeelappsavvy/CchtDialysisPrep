@@ -1,0 +1,70 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart
+00:00 +0: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: mock targets sum to 150 and sit inside blueprint ranges
+00:00 +1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: scoring vs approx 74% line: 111/150 at line, 110 below
+00:00 +2: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: per-area breakdown and weakest area
+00:00 +3: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: full mock stays locked until SME-approved bank meets targets
+00:00 +4: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: blueprint-weighted practice allocation
+00:00 +5: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/blueprint_test.dart: clock formatting for 3h mock
+00:01 +6: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:03 +7: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:03 +8: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:06 +9: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:06 +10: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:06 +11: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/widget_test.dart: Home loads the bank and shows the draft banner
+00:11 +12: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D01 string-typed counters load as defaults, never throw
+00:11 +13: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D02 string-typed missedIds loads as empty deck, never throws
+00:11 +14: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D03 negative persisted counters are clamped at load
+00:11 +15: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D04 blank missed ids are filtered at load
+00:11 +16: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D05 huge counters survive a recordSession increment
+00:11 +17: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D06 applyResults agrees with scoreAnswers on duplicate ids
+00:11 +18: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D07 recordSession counts only answers to session questions
+00:11 +19: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-progress persistence drift D08 out-of-range answer indices count as missed, never crash
+00:11 +20: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D09 areaSession never returns duplicate ids
+00:11 +21: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D10 weightedSession never returns duplicate ids
+00:11 +22: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D11 mockQuestions never returns duplicate ids
+00:11 +23: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D12 allocation size 1 and 3 keep exact sums
+00:11 +24: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D13 allocation huge size clamps to total availability
+00:11 +25: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D14 allocation with one negative-availability area redistributes
+00:11 +26: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D15 weightedSession zero/negative size is empty; huge is bank-capped
+00:11 +27: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D16 zero-total score report is safe
+00:11 +28: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-session builders / allocation edges D17 formatClock huge and sub-second durations
+00:11 +29: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D18 duplicate id: invalid first copy does not block valid second
+00:11 +30: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D19 duplicate id: first valid copy wins
+00:11 +31: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D20 non-map entries are skipped, valid neighbours survive
+00:11 +32: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D21 malformed top-level shapes throw FormatException
+00:11 +33: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D22 correctIndex drift variants: 2.0 ok, 1.5/true/string rejected
+00:11 +34: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D23 choices differing only by case/whitespace are duplicates
+00:11 +35: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank parse variants (new positions) D24 uppercase area is rejected; capitalised smeReview normalised
+00:11 +36: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) (setUpAll)
+00:11 +36: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) D25 control: Dec-17 padding clauses are gone
+00:11 +37: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) D26 control: strictly-longest correct stays near chance
+00:11 +38: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) D27 no dominant padding clause identifies the key
+00:11 +38 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) D27 no dominant padding clause identifies the key [E]
+  Expected: a value less than <0.4>
+    Actual: <0.6431718061674009>
+     Which: is not a value less than <0.4>
+  formatting classifier right 146/227; sole-non-carrier 69/74 — the key is identifiable by the padding clause alone (clause=and housekeeping departments only, and follow up before discharge)
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_round_2026_12_21_probes_test.dart 372:7     main.<fn>.<fn>
+  
+00:11 +38 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) (tearDownAll)
+00:11 +38 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D28 mock: Previous + answer change scores the new answer
+00:15 +39 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D29 mock timer counts down under fake time
+00:15 +40 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D30 practice: revealed answer is locked after Previous
+00:16 +41 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D31 results distinguish wrong from not-answered
+00:17 +42 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D32 empty session shows the empty state
+00:17 +43 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-flows (widget) D33 GOV: Sources screen carries block + tappable action
+00:17 +44 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-visual overflow captures (programmatic, Ahem-class) D34 home 320pt ts1/ts2/ts3 no exception
+00:18 +45 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-visual overflow captures (programmatic, Ahem-class) D35 practice longest bank item 320pt ts1/ts2/ts3
+00:18 +46 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-visual overflow captures (programmatic, Ahem-class) D36 practice landscape 568x320 ts1 + ts3
+00:19 +47 -1: /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-visual overflow captures (programmatic, Ahem-class) D37 results + sources + exam info at iPad 1024 ts1 and 320 ts3
+00:20 +48 -1: Some tests failed.
+
+Failing tests:
+  /home/hatch/workspace/apps/ccht-dialysis/qa-loop/scratch-2026-12-21-0555/test/qa_round_2026_12_21_probes_test.dart: D-bank content re-audit (current bank) D27 no dominant padding clause identifies the key

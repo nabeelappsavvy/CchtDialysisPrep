@@ -31,10 +31,17 @@ class ProgressStore {
   static Future<ProgressStore> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
+      final sessions = prefs.getInt(sessionsKey) ?? 0;
+      final answered = prefs.getInt(answeredKey) ?? 0;
       return ProgressStore(
-        missedIds: (prefs.getStringList(missedKey) ?? const []).toSet(),
-        sessionsCompleted: prefs.getInt(sessionsKey) ?? 0,
-        questionsAnswered: prefs.getInt(answeredKey) ?? 0,
+        // QA 2026-12-21: corrupt/restored storage must not surface
+        // blank deck ids (phantom waiting count, empty re-practice
+        // deck) or negative counters.
+        missedIds: (prefs.getStringList(missedKey) ?? const [])
+            .where((id) => id.trim().isNotEmpty)
+            .toSet(),
+        sessionsCompleted: sessions < 0 ? 0 : sessions,
+        questionsAnswered: answered < 0 ? 0 : answered,
       );
     } catch (_) {
       return const ProgressStore();
@@ -62,7 +69,12 @@ class ProgressStore {
     Map<String, int> answers,
   ) {
     final next = Set<String>.of(current);
+    // QA 2026-12-21: first copy of an id wins, exactly as in
+    // scoreAnswers — a question scored correct must never also be
+    // filed as missed because a duplicate copy carried another key.
+    final seen = <String>{};
     for (final q in questions) {
+      if (!seen.add(q.id)) continue;
       if (answers[q.id] == q.correctIndex) {
         next.remove(q.id);
       } else {
@@ -80,7 +92,12 @@ class ProgressStore {
     final updated = ProgressStore(
       missedIds: applyResults(missedIds, questions, answers),
       sessionsCompleted: sessionsCompleted + 1,
-      questionsAnswered: questionsAnswered + answers.length,
+      // QA 2026-12-21: count only answers to this session's questions;
+      // foreign keys in the map must not inflate the total.
+      questionsAnswered: questionsAnswered +
+          answers.keys
+              .where(questions.map((q) => q.id).toSet().contains)
+              .length,
     );
     await updated.save();
     return updated;
