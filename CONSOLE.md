@@ -482,3 +482,10 @@ pass. **Do NOT submit.**
 - **Prevention:** the D01–D37 probes now live in the shipped test suite, so any regression of the load-clamp / dedupe / session-counting behaviour fails CI-red on the exact tree; persisted-state hardening (clamp + filter at load, first-wins dedupe everywhere scoring dedupes) is the standing pattern for future store code.
 - **Asset Guard on the exact folded tree (scanner re-run this lane):** 55 apps scanned, **zero findings on ccht-dialysis**; the scan's single finding is the pre-existing, unrelated saudi-radio ShotHarness drift. (The 06:30 daily scan's ccht×hungary stock-icon share no longer fires — Hungary's own designed icon landed earlier today; CCHT still carries the stock Flutter icon in-tree, untouched by this fold, so its icon freeze stands until CCHT gets its own designed icon.) Registry not rebuilt (no identity change in this fold).
 - **Unchanged / still owed:** metadata exactly the LISTING.md set; pricing lock, RC products/offering, paywall, Firebase all still owed (owner-gated); SME rewrite is the launch blocker. **NOT submitted.** Tag `v0.1.0+2-prep.20261221` marks this exact tree (ls-remote verified at push).
+
+## Asset Guard — designed icon rendered into all sets 2026-12-22 (stock-icon blocker fix, owed since 2026-12-19)
+- Was: platform sets still carried the flutter-create stock icon (1024 md5 c785f893…) even though the designed master existed — SUBMISSION-FROZEN.
+- Now: the designed master of record (`store-assets/icon-1024.png`, white droplet + medical cross on app teal #0E6E6E, md5 e8049ace821cbc03900d5d332aa63860, unchanged) is rendered into EVERY size by `store-assets/render-icon.py` (tattoo-stencil pattern): iOS appiconset incl. @1x files + Android mipmaps, flutter root `app/`.
+- Pixel zoom verdict: **PASS** (2026-12-22, Pixel chat — "CCHT icon PASS — the last stock-Flutter icon flag is closed").
+- Registry refreshed surgically (icon_hashes only, 14 hashes, zero stock). Fleet re-scan after the fix: **Asset Guard scan: 63 apps, 0 findings, exit 0.**
+- Unchanged: the app still needs Nabeel's SME pass before submit — this closes only the icon freeze.
