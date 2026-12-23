@@ -1,0 +1,162 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  cupertino_icons 1.0.9 (2.0.0 available)
+  google_mobile_ads 7.0.0 (9.3.0 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  test_api 0.7.14 (0.7.16 available)
+  vector_math 2.4.3 (2.4.4 available)
+Got dependencies!
+5 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart
+00:00 +0: E-progress partial corruption isolation E01 one drifted counter must not wipe a valid missed deck
+00:00 +0 -1: E-progress partial corruption isolation E01 one drifted counter must not wipe a valid missed deck [E]
+  Expected: Set:['C01', 'C02']
+    Actual: Set:[]
+     Which: does not contain 'C01'
+  deck lost because one counter drifted
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_e_probes_test.dart 48:7                     main.<fn>.<fn>
+  
+00:00 +0 -1: E-progress partial corruption isolation E02 drifted missedIds must not wipe valid counters
+00:00 +0 -2: E-progress partial corruption isolation E02 drifted missedIds must not wipe valid counters [E]
+  Expected: <7>
+    Actual: <0>
+  counters lost because the deck value drifted
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_e_probes_test.dart 60:7                     main.<fn>.<fn>
+  
+00:00 +0 -2: E-progress partial corruption isolation E03 padded missed ids are trimmed at load
+00:00 +0 -3: E-progress partial corruption isolation E03 padded missed ids are trimmed at load [E]
+  Expected: Set:['C01', 'C02']
+    Actual: Set:[' C01 ', 'C02']
+     Which: does not contain 'C01'
+  padded id survives verbatim and can never resolve against the bank
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_e_probes_test.dart 71:7                     main.<fn>.<fn>
+  
+00:00 +0 -3: E-progress partial corruption isolation E04 save/load roundtrip preserves deck and counters
+00:00 +1 -3: E-progress partial corruption isolation E05 out-of-range answer index files missed and counts once
+00:00 +2 -3: E-progress partial corruption isolation E06 double-typed counters load as defaults, never throw
+00:00 +3 -3: E-missed deck resolution E07 missedQuestions dedupes a duplicate-carrying bank
+00:00 +3 -4: E-missed deck resolution E07 missedQuestions dedupes a duplicate-carrying bank [E]
+  Expected: <1>
+    Actual: <2>
+  builders/scoring dedupe first-wins; the deck resolver did not
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_e_probes_test.dart 119:7                    main.<fn>.<fn>
+  
+00:00 +3 -4: E-missed deck resolution E08 missedQuestions keeps bank order, drops foreign ids
+00:00 +4 -4: E-engine edges E09 weightedSession size 0 and negative are empty
+00:00 +5 -4: E-engine edges E10 areaSession of an absent area is empty
+00:00 +6 -4: E-engine edges E11 mockQuestions deals only approved, capped by target
+00:00 +7 -4: E-engine edges E12 scoreAnswers: negative / out-of-range answers are wrong, no crash
+00:00 +8 -4: E-engine edges E13 weakestArea null when nothing attempted
+00:00 +9 -4: E-engine edges E14 formatClock edges
+00:00 +10 -4: E-engine edges E15 pass-line arithmetic
+00:00 +11 -4: E-engine edges E16 parseBankJson filters 3/5-choice and negative-index items
+00:00 +12 -4: E-engine edges E17 practiceAllocation zero availability and single-area
+00:00 +13 -4: E-engine edges E18 weightedSession(20) deals blueprint proportions 10/5/3/2
+00:00 +14 -4: E-engine edges E19 areaSession shuffle preserves the dealt id set
+00:00 +15 -4: E-bank re-audit (still-open content) E20 bank loads 400, positions exactly 100/100/100/100
+00:00 +16 -4: E-bank re-audit (still-open content) E21 fixed-position picker scores at chance on the real bank
+00:00 +17 -4: E-bank re-audit (still-open content) E22 longest-answer picker stays near chance
+00:00 +18 -4: E-bank re-audit (still-open content) E23 padding-clause classifier back near chance (D27 re-audit)
+00:00 +18 -5: E-bank re-audit (still-open content) E23 padding-clause classifier back near chance (D27 re-audit) [E]
+  Expected: a value less than <0.4>
+    Actual: <0.6431718061674009>
+     Which: is not a value less than <0.4>
+  formatting-only classifier right 64.3% on 227 covered items
+  
+  package:matcher                                     expect
+  package:flutter_test/src/widget_tester.dart 473:18  expect
+  test/qa_e_probes_test.dart 312:7                    main.<fn>.<fn>
+  
+00:00 +18 -5: E-bank re-audit (still-open content) E24 GOV sources block pins (NNCC)
+00:00 +19 -5: E-bank re-audit (still-open content) E25 config honesty pins: no price, draft bank, prod ad units
+00:00 +20 -5: E-widget flows E26 home: foreign-only missed deck must not claim a waiting question or enable an empty re-practice
+══╡ EXCEPTION CAUGHT BY FLUTTER TEST FRAMEWORK ╞════════════════════════════════════════════════════
+The following TestFailure was thrown running a test:
+Expected: no matching candidates
+  Actual: _TextContainingWidgetFinder:<Found 1 widget with text containing question(s) waiting: [
+            Text("1 question(s) waiting. Re-practice clears each one you answer correctly.",
+dependencies: [DefaultSelectionStyle, DefaultTextStyle, MediaQuery]),
+          ]>
+   Which: means one was found but none were expected
+home claims a waiting question the bank cannot serve
+
+When the exception was thrown, this was the stack:
+#4      main.<anonymous closure>.<anonymous closure> (file:///home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart:367:7)
+<asynchronous suspension>
+#5      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#6      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+<asynchronous suspension>
+(elided one frame from package:stack_trace)
+
+This was caught by the test expectation on the following line:
+  file:///home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart line 367
+The test description was:
+  E26 home: foreign-only missed deck must not claim a waiting question or enable an empty
+  re-practice
+════════════════════════════════════════════════════════════════════════════════════════════════════
+00:03 +20 -6: E-widget flows E26 home: foreign-only missed deck must not claim a waiting question or enable an empty re-practice [E]
+  Test failed. See exception logs above.
+  The test description was: E26 home: foreign-only missed deck must not claim a waiting question or enable an empty re-practice
+  
+00:03 +20 -6: E-widget flows E27 home double-tap on an area tile pushes one session
+
+Warning: A call to tap() with finder "Found 1 widget with type "ListTile" that are ancestors of widget with text "Clinical": [
+  ListTile(onTap: Closure: () => void, dependencies: [Directionality, InheritedCupertinoTheme, _InheritedTheme, _LocalizationsScope-[GlobalKey#01e76]]),
+]" derived an Offset (Offset(400.0, 368.0)) that would not hit test on the specified widget.
+Maybe the widget is actually off-screen, or another widget is obscuring it, or the widget cannot receive pointer events.
+The finder corresponds to this RenderBox: RenderSemanticsAnnotations#990c1 relayoutBoundary=up11
+The hit test result at that offset is: HitTestResult(RenderPointerListener#22a4f@Offset(400.0, 368.0), RenderSemanticsAnnotations#05a00@Offset(400.0, 368.0), RenderCustomPaint#d3061@Offset(400.0, 368.0), RenderSemanticsAnnotations#ebb02@Offset(400.0, 368.0), RenderSemanticsAnnotations#50ff6@Offset(400.0, 368.0), RenderSemanticsAnnotations#2024c@Offset(400.0, 368.0), RenderTapRegionSurface#489be@Offset(400.0, 368.0), RenderSemanticsAnnotations#0e991@Offset(400.0, 368.0), RenderSemanticsAnnotations#8cff4@Offset(400.0, 368.0), HitTestEntry<HitTestTarget>#15050(_ReusableRenderView#154a0), HitTestEntry<HitTestTarget>#d6889(<AutomatedTestWidgetsFlutterBinding>))
+#0      WidgetController._getElementPoint (package:flutter_test/src/controller.dart:2164:25)
+#1      WidgetController.getCenter (package:flutter_test/src/controller.dart:1946:12)
+#2      WidgetController.tap (package:flutter_test/src/controller.dart:1079:7)
+#3      main.<anonymous closure>.<anonymous closure> (file:///home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart:377:15)
+<asynchronous suspension>
+#4      testWidgets.<anonymous closure>.<anonymous closure> (package:flutter_test/src/widget_tester.dart:192:15)
+<asynchronous suspension>
+#5      TestWidgetsFlutterBinding._runTestBody (package:flutter_test/src/binding.dart:1968:5)
+<asynchronous suspension>
+#6      StackZoneSpecification._registerCallback.<anonymous closure> (package:stack_trace/src/stack_zone_specification.dart:114:42)
+<asynchronous suspension>
+To silence this warning, pass "warnIfMissed: false" to "tap()".
+To make this warning fatal, set WidgetController.hitTestWarningShouldBeFatal to true.
+
+00:06 +21 -6: E-widget flows E28 timed practice auto-finishes at expiry
+00:06 +22 -6: E-widget flows E29 mock double-tap Next in one frame advances once
+00:06 +23 -6: E-visual overflow harness (programmatic, Ahem-class font) E30 home 320x568 ts3
+00:08 +24 -6: E-visual overflow harness (programmatic, Ahem-class font) E31 home tablet 1024x768 ts2
+00:10 +25 -6: E-visual overflow harness (programmatic, Ahem-class font) E32 practice longest bank stem 320x568 ts2
+00:11 +26 -6: E-visual overflow harness (programmatic, Ahem-class font) E33 practice landscape 568x320 ts3
+00:11 +27 -6: E-visual overflow harness (programmatic, Ahem-class font) E34 mock header timer 320x568 ts3
+00:11 +28 -6: E-visual overflow harness (programmatic, Ahem-class font) E35 results all areas + missed 320x568 ts3
+00:11 +29 -6: E-visual overflow harness (programmatic, Ahem-class font) E36 results tablet landscape 1024x768 ts2
+00:11 +30 -6: E-visual overflow harness (programmatic, Ahem-class font) E37 sources 320x568 ts1
+00:11 +31 -6: E-visual overflow harness (programmatic, Ahem-class font) E38 exam info 320x568 ts2
+00:11 +32 -6: E-visual overflow harness (programmatic, Ahem-class font) E39 empty practice 320x568 ts3
+00:11 +33 -6: E-visual overflow harness (programmatic, Ahem-class font) E40 home landscape phone 568x320 ts1
+00:13 +34 -6: Some tests failed.
+
+Failing tests:
+  /home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart: E-bank re-audit (still-open content) E23 padding-clause classifier back near chance (D27 re-audit)
+  /home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart: E-missed deck resolution E07 missedQuestions dedupes a duplicate-carrying bank
+  /home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart: E-progress partial corruption isolation E01 one drifted counter must not wipe a valid missed deck
+  /home/hatch/workspace/apps/ccht-dialysis/qa-loop/pristine-log-2255/test/qa_e_probes_test.dart: E-progress partial corruption isolation E02 drifted missedIds must not wipe valid counters
+  ... and 2 more

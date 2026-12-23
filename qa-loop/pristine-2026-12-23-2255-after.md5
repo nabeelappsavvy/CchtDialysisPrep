@@ -1,0 +1,11 @@
+ac51780b0e35dd0926ada0b94b4f2189  assets/questions.json
+72ad42d7160b540d5b2aaf1be15821a6  lib/blueprint.dart
+c6b56d162c1448b12b8c9d403d7afaea  lib/config.dart
+8102dc12d192e2f775064c6dc449a1e8  lib/main.dart
+06a50028cea116f75e13235e97a50d31  lib/progress.dart
+379b48f3b108556550575a26a4c83d09  pubspec.yaml
+d0e99e962d5147b05c68b0ebf6f4db60  test/blueprint_test.dart
+888d378f258c33253dd9896bd8ba250f  test/gov_sources_test.dart
+bb3228ce02948a65d83c7e65d1f908ad  test/progress_test.dart
+49c3bb93259fcf8b6527ebedc7b7c371  test/qa_round_2026_12_21_probes_test.dart
+bd0cb7a3497e266145a6784dd54487ee  test/widget_test.dart
