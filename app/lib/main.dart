@@ -174,22 +174,28 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
+                      // QA 2026-12-23: count and enablement use the
+                      // deck RESOLVED against this bank, never the raw
+                      // stored id set — foreign/stale ids (bank update,
+                      // restored backup) previously claimed "N
+                      // question(s) waiting" and enabled re-practice
+                      // into the empty-session screen.
                       Text(_progress == null
                           ? 'Questions you miss are saved here for '
                               're-practice.'
-                          : _progress!.missedIds.isEmpty
+                          : _progress!.missedQuestions(bank).isEmpty
                               ? 'Nothing waiting. Questions you miss in '
                                   'practice are saved here for '
                                   're-practice — answer one correctly '
                                   'and it leaves the deck.'
-                              : '${_progress!.missedIds.length} '
+                              : '${_progress!.missedQuestions(bank).length} '
                                   'question(s) waiting. Re-practice '
                                   'clears each one you answer '
                                   'correctly.'),
                       const SizedBox(height: 8),
                       OutlinedButton.icon(
                         onPressed: _progress == null ||
-                                _progress!.missedIds.isEmpty
+                                _progress!.missedQuestions(bank).isEmpty
                             ? null
                             : () => _push(PracticeScreen(
                                   title: 'Missed deck · re-practice',
@@ -748,7 +754,7 @@ class SourcesScreen extends StatelessWidget {
           FilledButton.icon(
             onPressed: () => _openSource(context),
             icon: const Icon(Icons.open_in_new),
-            label: const Text('Open the official NNCC page'),
+            label: const Text('Open the NNCC certification page'),
           ),
           const SizedBox(height: 12),
           const Text('Official source address (copyable):'),

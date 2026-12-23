@@ -31,17 +31,37 @@ class ProgressStore {
   static Future<ProgressStore> load() async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final sessions = prefs.getInt(sessionsKey) ?? 0;
-      final answered = prefs.getInt(answeredKey) ?? 0;
+      // QA 2026-12-23: per-field isolation — one drifted/corrupt
+      // value loads as that field's default only; it must never wipe
+      // the other fields (a string-typed counter previously discarded
+      // a valid missed deck, and vice versa).
+      int counter(String key) {
+        try {
+          final v = prefs.getInt(key) ?? 0;
+          return v < 0 ? 0 : v; // QA 2026-12-21: clamp negatives
+        } catch (_) {
+          return 0;
+        }
+      }
+
+      Set<String> deck() {
+        try {
+          // QA 2026-12-21: blank ids filtered. QA 2026-12-23: ids are
+          // also trimmed — a padded id (' C01 ') can never resolve
+          // against the bank and would phantom the home deck count.
+          return (prefs.getStringList(missedKey) ?? const [])
+              .map((id) => id.trim())
+              .where((id) => id.isNotEmpty)
+              .toSet();
+        } catch (_) {
+          return {};
+        }
+      }
+
       return ProgressStore(
-        // QA 2026-12-21: corrupt/restored storage must not surface
-        // blank deck ids (phantom waiting count, empty re-practice
-        // deck) or negative counters.
-        missedIds: (prefs.getStringList(missedKey) ?? const [])
-            .where((id) => id.trim().isNotEmpty)
-            .toSet(),
-        sessionsCompleted: sessions < 0 ? 0 : sessions,
-        questionsAnswered: answered < 0 ? 0 : answered,
+        missedIds: deck(),
+        sessionsCompleted: counter(sessionsKey),
+        questionsAnswered: counter(answeredKey),
       );
     } catch (_) {
       return const ProgressStore();
@@ -105,6 +125,13 @@ class ProgressStore {
 
   /// The missed deck, in bank order, resolved against the live bank
   /// (IDs whose questions left the bank simply drop out).
-  List<Question> missedQuestions(List<Question> bank) =>
-      bank.where((q) => missedIds.contains(q.id)).toList();
+  /// QA 2026-12-23: dedupe first-wins, like every other consumer of a
+  /// bank list (parseBankJson / scoreAnswers / the session builders).
+  List<Question> missedQuestions(List<Question> bank) {
+    final seen = <String>{};
+    return [
+      for (final q in bank)
+        if (missedIds.contains(q.id) && seen.add(q.id)) q
+    ];
+  }
 }

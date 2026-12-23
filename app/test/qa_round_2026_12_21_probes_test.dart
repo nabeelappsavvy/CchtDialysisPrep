@@ -471,7 +471,7 @@ void main() {
       expect(find.textContaining('not affiliated with, endorsed by, or authorized by'),
           findsOneWidget);
       expect(find.textContaining(AppConfig.officialSourceUrl), findsWidgets);
-      expect(find.text('Open the official NNCC page'), findsOneWidget);
+      expect(find.text('Open the NNCC certification page'), findsOneWidget);
       expect(t.takeException(), isNull);
     });
   });

@@ -1,7 +1,7 @@
 name: ccht_dialysis
 description: "CCHT Dialysis exam prep (bench build-ahead). Blueprint-weighted practice and full-mock structure for the NNCC CCHT exam. Independent study tool; not affiliated with NNCC."
 publish_to: "none"
-version: 0.1.0+2
+version: 0.1.0+3
 
 environment:
   sdk: ^3.5.0
